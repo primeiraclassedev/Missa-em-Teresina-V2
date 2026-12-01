@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/santo_do_dia.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="{% static 'css/share-buttons.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="liturgia-page">
+
+  
+
+        <!-- SECTION HERO -->
+        <section class="lp-hero">
+            <div class="lp-container">
+                <div class="lp-hero-content">
+
+                    <span class="lp-tagline">
+                        {{ oracao.categoria }}
+                    </span>
+
+                    <h1 class="lp-hero-title">
+                        {{ oracao.titulo }}
+                    </h1>
+
+                  
+                </div>
+            </div>
+            <div class="share-buttons">
+                    <span class="share-label"></span>
+
+                    <a href="#" class="share-btn whatsapp" id="share-whatsapp" title="Compartilhar no WhatsApp"
+                        aria-label="Compartilhar no WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" class="share-btn facebook" id="share-facebook" title="Compartilhar no Facebook"
+                        aria-label="Compartilhar no Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="share-btn twitter" id="share-twitter" title="Compartilhar no Twitter"
+                        aria-label="Compartilhar no Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" class="share-btn telegram" id="share-telegram" title="Compartilhar no Telegram"
+                        aria-label="Compartilhar no Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <button class="share-btn copy" id="share-copy" title="Copiar link" aria-label="Copiar link">
+                        <i class="fa-solid fa-link"></i>
+                    </button>
+                </div>
+        </section>
+
+        <div class="lp-container lp-main-grid">
+
+            <article class="lp-content-column">
+
+               
+
+                <section class="lp-reading-section lp-salmo">
+                    <div class="lp-reading-text lp-reading-text--italic" style="white-space: pre-line;">
+                        {{ oracao.texto }}
+                    </div>
+                </section>
+
+               
+            </article>
+
+        </div>
+
+  
+
+</main>
+
+{% endblock %}
+
+{% block js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const whatsapp = document.getElementById('share-whatsapp');
+    const facebook = document.getElementById('share-facebook');
+    const twitter = document.getElementById('share-twitter');
+    const telegram = document.getElementById('share-telegram');
+    const copy = document.getElementById('share-copy');
+
+    const currentUrl = window.location.href;
+
+    // WhatsApp e Telegram
+    const shareText = `Reze comigo esta oração: ${currentUrl}`;
+
+    // X (Twitter)
+    const twitterText = 'Reze comigo esta oração.';
+
+    if (whatsapp) {
+        whatsapp.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (facebook) {
+        facebook.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (twitter) {
+        twitter.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(twitterText)}&url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (telegram) {
+        telegram.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (copy) {
+        copy.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await navigator.clipboard.writeText(currentUrl);
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+
+            } catch (error) {
+
+                console.error('Erro ao copiar:', error);
+
+                const input = document.createElement('input');
+                input.value = currentUrl;
+
+                document.body.appendChild(input);
+
+                input.select();
+                document.execCommand('copy');
+                input.remove();
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+            }
+        });
+    }
+
+});
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static l10n %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/igrejas.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+{% endblock %}
+
+{% block content %}
+
+<div class="church-list-page">
+
+    <!-- SEÇÃO 1: HEADER E BUSCA -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-header">
+                <h1>Sacerdotes de Teresina</h1>
+                <p>Encontre a lista completa de sacerdotes que atuam no território da Arquidiocese e em quais comunidades eles atuam.</p>
+            </div>
+
+            <form method="GET" action="{% url 'listar_sacerdotes' %}" class="search-form">
+   
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+
+                    <input 
+                        type="text" 
+                        name="q" 
+                        value="{{ busca }}" 
+                        placeholder="Buscar sacerdote por nome..." 
+                        aria-label="Buscar sacerdote"
+                    >
+
+                    <button type="submit" class="btn btn-gold">
+                        Buscar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+ 
+
+    <!-- SEÇÃO 3: LISTA DE PADRES -->
+    <section class="church-grid-section section-padding">
+        <div class="container">
+
+            {% if page_obj.object_list %}
+                <div class="church-app-grid">
+                    {% for clerigo in page_obj.object_list %}
+                        <div class="church-app-card">
+
+                <div class="card-image-wrapper">
+                    <a href="{{ clerigo.get_absolute_url }}" aria-label="Ver detalhes de {{ clerigo.nome }}">
+
+                        {% if clerigo.foto %}
+                            <img 
+                                src="{{ clerigo.foto.url }}" 
+                                alt="{{ clerigo.nome }}" 
+                                class="card-image"
+                            >
+
+                        {% elif clerigo.link_foto %}
+                            <img 
+                                src="{{ clerigo.link_foto }}" 
+                                alt="{{ clerigo.nome }}" 
+                                class="card-image"
+                            >
+
+                        {% else %}
+                            <div class="card-image-placeholder">
+                                <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#4D7FB8" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="6" r="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M8.5 21V15.5C8.5 13.6 10.1 12 12 12C13.9 12 15.5 13.6 15.5 15.5V21" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M9 12.8L7 21" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M15 12.8L17 21" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10.5 12H13.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10.8 14.2H13.2V16H10.8V14.2Z" fill="#4D7FB8" stroke="none"/>
+                                    <path d="M11.2 14.2H12.8V15.2H11.2V14.2Z" fill="white" stroke="none"/>
+                                    <path d="M9.5 21H14.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        {% endif %}
+
+                    </a>
+                </div>
+
+                            <div class="card-body">
+                                <span class="card-neighborhood">
+                                    
+                                        {{ clerigo.grau_ordem }}
+                                    
+                                    
+                                </span>
+
+                                <h3 class="card-title">
+                                    <a href="{{ clerigo.get_absolute_url }}">
+                                        {{ clerigo.nome }}
+                                    </a>
+                                </h3>
+
+                            
+                                
+                            </div>
+
+                            <div class="card-footer">
+                                <a href="{{ clerigo.get_absolute_url }}" class="btn btn-outline-primary full-width">
+                                    Ver detalhes
+                                </a>
+                            </div>
+
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-results">
+                    <div class="no-results-icon">⛪</div>
+                    <h3>Nenhum sacerdote encontrado</h3>
+
+                    {% if busca %}
+                        <p>Não encontramos sacerdotes com o termo "{{ busca }}". Tente buscar por outro nome.</p>
+                    {% else %}
+                        <p>Ainda não há sacerdotes cadastradas.</p>
+                    {% endif %}
+
+                    <a href="{% url 'listar_sacerdotes' %}" class="btn btn-gold">
+                        Limpar busca
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO 4: PAGINAÇÃO -->
+    {% if page_obj.has_other_pages %}
+        <section class="pagination-section">
+            <div class="container">
+                <nav class="pagination-nav" aria-label="Navegação da paginação">
+
+                    {% if page_obj.has_previous %}
+                        <a 
+                            href="?page={{ page_obj.previous_page_number }}{% if busca %}&q={{ busca|urlencode }}{% endif %}" 
+                            class="page-btn arrow-btn" 
+                            aria-label="Página anterior"
+                        >
+                            ← Anterior
+                        </a>
+                    {% else %}
+                        <span class="page-btn arrow-btn disabled">
+                            ← Anterior
+                        </span>
+                    {% endif %}
+
+                    <div class="page-numbers">
+                        <span class="page-current">
+                            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </div>
+
+                    {% if page_obj.has_next %}
+                        <a 
+                            href="?page={{ page_obj.next_page_number }}{% if busca %}&q={{ busca|urlencode }}{% endif %}" 
+                            class="page-btn arrow-btn" 
+                            aria-label="Próxima página"
+                        >
+                            Próxima →
+                        </a>
+                    {% else %}
+                        <span class="page-btn arrow-btn disabled">
+                            Próxima →
+                        </span>
+                    {% endif %}
+
+                </nav>
+            </div>
+        </section>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+{% endblock %}

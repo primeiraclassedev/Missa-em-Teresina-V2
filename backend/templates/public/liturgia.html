@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/liturgia.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="{% static 'css/share-buttons.css' %}">
+
+
+{% endblock %}
+
+{% block content %}
+
+
+<main class="liturgia-page">
+    {% if erro %}
+    <div class="lp-container lp-error-wrapper">
+        <div class="lp-error-card">
+            <span class="lp-error-icon">⚠️</span>
+            <h2>Ops! Algo deu errado</h2>
+            <p>{{ mensagem_erro }}</p>
+            <a href="{% url 'home' %}" class="lp-btn-back">Voltar para o Início</a>
+        </div>
+    </div>
+    {% else %}
+    
+    <!-- SECTION HERO -->
+    <section class="lp-hero">
+        <div class="lp-container">
+            <div class="lp-hero-content">
+                <span class="lp-tagline">{{ dados.data }}</span>
+                <h1 class="lp-hero-title">{{ dados.titulo }}</h1>
+                <div class="lp-cor-wrapper">
+                    <span class="lp-cor-badge lp-cor--{{ dados.cor|lower }}">
+                        Cor: {{ dados.cor }}
+                    </span>
+                </div>
+
+                {% if liturgia_antecipada and not consulta_manual %}
+                <div class="lp-liturgia-alert">
+                    Hoje é sábado após 15h. Por isso, estamos exibindo a liturgia dominical.
+                </div>
+                {% endif %}
+
+                <form method="get" action="" class="lp-date-form">
+                <label for="lp-data-liturgia">Escolha uma data para consultar a liturgia</label>
+
+                <div class="lp-date-form-row">
+                    <input 
+                        type="date" 
+                        id="lp-data-liturgia" 
+                        name="data" 
+                        value="{{ data_selecionada }}"
+                    >
+
+                    <button type="submit">
+                        Ver liturgia
+                    </button>
+
+                    <a href="{% url 'liturgia' %}" class="lp-date-reset">
+                        Hoje
+                    </a>
+                </div>
+            </form>
+            </div>
+        </div>
+
+         <div class="share-buttons">
+                    <span class="share-label"></span>
+
+                    <a href="#" class="share-btn whatsapp" id="share-whatsapp" title="Compartilhar no WhatsApp"
+                        aria-label="Compartilhar no WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" class="share-btn facebook" id="share-facebook" title="Compartilhar no Facebook"
+                        aria-label="Compartilhar no Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="share-btn twitter" id="share-twitter" title="Compartilhar no Twitter"
+                        aria-label="Compartilhar no Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" class="share-btn telegram" id="share-telegram" title="Compartilhar no Telegram"
+                        aria-label="Compartilhar no Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <button class="share-btn copy" id="share-copy" title="Copiar link" aria-label="Copiar link">
+                        <i class="fa-solid fa-link"></i>
+                    </button>
+                </div>
+    </section>
+
+    <div class="lp-container lp-main-grid">
+        
+        <!-- COLUNA DE TEXTOS (LEITURAS) -->
+        <article class="lp-content-column">
+            
+            <!-- ANTÍFONA DE ENTRADA -->
+            {% if dados.antifonas.entrada %}
+            <section class="lp-reading-section lp-antifona">
+                <h3 class="lp-section-label">Antífona de Entrada</h3>
+                <div class="lp-text-card">
+                    <p class="lp-reading-body">{{ dados.antifonas.entrada }}</p>
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- PRIMEIRA LEITURA -->
+            {% for leitura in dados.leituras.primeiraLeitura %}
+            <section class="lp-reading-section">
+                <h3 class="lp-section-label">1ª Leitura</h3>
+                <div class="lp-reading-meta">
+                    <span class="lp-reading-ref">{{ leitura.referencia }}</span>
+                    <h2 class="lp-reading-title">{{ leitura.titulo }}</h2>
+                </div>
+                <div class="lp-reading-text">
+                    {{ leitura.texto|linebreaks }}
+                </div>
+            </section>
+            {% endfor %}
+
+            <!-- SALMO -->
+            {% for salmo in dados.leituras.salmo %}
+            <section class="lp-reading-section lp-salmo">
+                <h3 class="lp-section-label">Salmo Responsorial</h3>
+                <div class="lp-reading-meta">
+                    <span class="lp-reading-ref">{{ salmo.referencia }}</span>
+                    <h2 class="lp-reading-refrão">R. {{ salmo.refrao }}</h2>
+                </div>
+                <div class="lp-reading-text lp-reading-text--italic">
+                    {{ salmo.texto|linebreaks }}
+                </div>
+            </section>
+            {% endfor %}
+
+            <!-- SEGUNDA LEITURA (OPCIONAL) -->
+            {% if dados.leituras.segundaLeitura %}
+                {% for leitura in dados.leituras.segundaLeitura %}
+                <section class="lp-reading-section">
+                    <h3 class="lp-section-label">2ª Leitura</h3>
+                    <div class="lp-reading-meta">
+                        <span class="lp-reading-ref">{{ leitura.referencia }}</span>
+                        <h2 class="lp-reading-title">{{ leitura.titulo }}</h2>
+                    </div>
+                    <div class="lp-reading-text">
+                        {{ leitura.texto|linebreaks }}
+                    </div>
+                </section>
+                {% endfor %}
+            {% endif %}
+
+            <!-- EVANGELHO (DESTAQUE) -->
+            {% for ev in dados.leituras.evangelho %}
+            <section class="lp-reading-section lp-evangelho">
+                <div class="lp-evangelho-header">
+                    <h3 class="lp-section-label lp-section-label--gold">Evangelho</h3>
+                    <div class="lp-reading-meta">
+                        <span class="lp-reading-ref">{{ ev.referencia }}</span>
+                        <h2 class="lp-reading-title">{{ ev.titulo }}</h2>
+                    </div>
+                </div>
+                <div class="lp-reading-text lp-reading-text--gospel">
+                    {{ ev.texto|linebreaks }}
+                </div>
+            </section>
+            {% endfor %}
+
+        </article>
+
+        <!-- BARRA LATERAL (ORAÇÕES E ANTÍFONAS) -->
+        <aside class="lp-sidebar">
+            <div class="lp-sticky-sidebar">
+                
+                <section class="lp-sidebar-box">
+                    <h3 class="lp-sidebar-title">Orações</h3>
+                    
+                    <div class="lp-prayer-item">
+                        <strong>Coleta</strong>
+                        <p>{{ dados.oracoes.coleta }}</p>
+                    </div>
+                    
+                    <div class="lp-prayer-item">
+                        <strong>Sobre as Oferendas</strong>
+                        <p>{{ dados.oracoes.oferendas }}</p>
+                    </div>
+                    
+                    <div class="lp-prayer-item">
+                        <strong>Pós-Comunhão</strong>
+                        <p>{{ dados.oracoes.comunhao }}</p>
+                    </div>
+                </section>
+
+                <section class="lp-sidebar-box">
+                    <h3 class="lp-sidebar-title">Antífonas</h3>
+                    <div class="lp-prayer-item">
+                        <strong>Comunhão</strong>
+                        <p>{{ dados.antifonas.comunhao }}</p>
+                    </div>
+                </section>
+
+            </div>
+        </aside>
+
+    </div>
+    {% endif %}
+</main>
+
+
+
+
+{% endblock %}
+
+{% block js %}
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const whatsapp = document.getElementById('share-whatsapp');
+    const facebook = document.getElementById('share-facebook');
+    const twitter = document.getElementById('share-twitter');
+    const telegram = document.getElementById('share-telegram');
+    const copy = document.getElementById('share-copy');
+
+    const currentUrl = window.location.href;
+
+    // WhatsApp e Telegram
+    const shareText = `Confira a liturgia do dia: ${currentUrl}`;
+
+    // X (Twitter)
+    const twitterText = 'Confira a liturgia do dia.';
+
+    if (whatsapp) {
+        whatsapp.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (facebook) {
+        facebook.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (twitter) {
+        twitter.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(twitterText)}&url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (telegram) {
+        telegram.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (copy) {
+        copy.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await navigator.clipboard.writeText(currentUrl);
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+
+            } catch (error) {
+
+                console.error('Erro ao copiar:', error);
+
+                const input = document.createElement('input');
+                input.value = currentUrl;
+
+                document.body.appendChild(input);
+
+                input.select();
+                document.execCommand('copy');
+                input.remove();
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+            }
+        });
+    }
+
+});
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,254 @@
+/* 
+   ESCOPO ISOLADO: QUEM SOMOS 
+   Integração total com a identidade do base.css
+*/
+
+.qs-page {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Container do projeto */
+.qs-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Paddings Reduzidos conforme solicitado (50px) */
+.qs-padding {
+    padding: 50px 0;
+}
+
+/* Hero Section: Consumindo variáveis litúrgicas */
+.qs-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    padding: 60px 0;
+    color: var(--white);
+    text-align: center;
+}
+
+.qs-hero__title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    color: var(--accent);
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.qs-hero__subtitle {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    opacity: 0.9;
+    font-family: var(--sans);
+    line-height: 1.6;
+}
+
+/* Grid System Responsivo (Mobile First) */
+.qs-grid-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Tipografia e Blocos de Conteúdo */
+.qs-label {
+    display: inline-block;
+    color: var(--support);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.qs-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--primary);
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.qs-text {
+    font-family: var(--sans);
+    color: var(--text-main);
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    white-space: pre-line; /* Mantém quebras de linha naturais */
+}
+
+/* Citação (Estilo Elegante) */
+.qs-quote {
+    margin: 25px 0;
+    padding: 20px 25px;
+    border-left: 4px solid var(--accent);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-radius: 0 12px 12px 0;
+}
+
+.qs-quote__text {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--secondary);
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* Visual Components */
+.qs-symbol-card {
+    background: var(--primary);
+    color: var(--white);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.qs-symbol-card__icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.qs-symbol-card__text {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.95;
+    margin: 0;
+}
+
+.qs-placeholder-img {
+    background: var(--white);
+    padding: 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+}
+
+.img_carlo_acutis {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Features Grid (Por que usar o portal?) */
+.qs-header-center {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.qs-features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.qs-feature-card {
+    background: var(--white);
+    padding: 35px 25px;
+    border-radius: 16px;
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(0,0,0,0.03);
+    box-shadow: var(--shadow);
+}
+
+.qs-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.qs-feature-card__icon {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.qs-feature-card__title {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+}
+
+.qs-feature-card__text {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Call to Action */
+.qs-cta-section {
+    padding: 40px 0 60px;
+}
+
+.qs-cta-box {
+    background: var(--secondary);
+    padding: 60px 30px;
+    border-radius: 24px;
+    text-align: center;
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.qs-cta-box__title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 30px;
+}
+
+.qs-btn-gold {
+    display: inline-block;
+    background-color: var(--accent);
+    color: var(--primary);
+    padding: 14px 40px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.qs-btn-gold:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(212, 167, 44, 0.3);
+}
+
+/* --- Responsividade Desktop (992px+) --- */
+@media (min-width: 992px) {
+    .qs-hero {
+        padding: 80px 0;
+    }
+
+    .qs-grid-split {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 80px;
+    }
+
+    .qs-grid-split--reverse {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+}
+
+/* --- Ajustes Finos Mobile --- */
+@media (max-width: 991px) {
+    .qs-grid-split--reverse .qs-image-block {
+        order: -1; /* Imagem do beato aparece antes do texto no mobile */
+    }
+    
+    .qs-text {
+        text-align: left;
+    }
+}

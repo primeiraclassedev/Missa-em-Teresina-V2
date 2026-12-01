@@ -1,0 +1,487 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/lista_celebracoes.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="{% static 'css/share-buttons.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+
+
+
+
+
+
+
+<main class="pagina-celebracoes">
+
+    <!-- CABEÇALHO -->
+    <section class="cabecalho-celebracoes">
+        <div class="container-celebracoes">
+            <div class="cabecalho-conteudo">
+                <div>
+                    <span class="cabecalho-etiqueta">Horários das igrejas</span>
+                    <h1>Encontre uma celebração</h1>
+                    <p>Consulte missas, celebrações da Palavra, adorações, confissões e outros eventos realizados pelas igrejas.</p>
+                </div>
+                <div class="cabecalho-resumo">
+                    <strong>{{ page_obj.paginator.count }}</strong>
+                    <span>celebração{{ page_obj.paginator.count|pluralize:"ões" }} encontrada{{ page_obj.paginator.count|pluralize:"s" }}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-celebracoes">
+
+        <!-- LOCALIZAÇÃO -->
+        <section class="painel-localizacao {% if possui_localizacao %}painel-localizacao-ativo{% endif %}">
+            <div class="localizacao-informacao">
+                <span class="localizacao-icone" aria-hidden="true">◉</span>
+                <div>
+                    {% if possui_localizacao %}
+                        <strong>Localização ativada</strong>
+                        <p>As próximas celebrações também consideram a distância entre você e cada igreja.</p>
+                    {% else %}
+                        <strong>Encontre igrejas próximas</strong>
+                        <p>Autorize sua localização para visualizar as celebrações mais próximas de você.</p>
+                    {% endif %}
+                </div>
+            </div>
+            <button type="button" class="botao-localizacao" id="botao-localizacao">
+                {% if possui_localizacao %}Atualizar localização{% else %}Usar minha localização{% endif %}
+            </button>
+        </section>
+
+        <p id="status-localizacao" class="status-localizacao" aria-live="polite"></p>
+
+        <!-- FILTROS -->
+        <section class="painel-filtros">
+            <div class="titulo-filtros">
+                <div>
+                    <span>Pesquisa</span>
+                    <h2>Filtrar celebrações</h2>
+                </div>
+                {% if dia_selecionado or categoria_selecionada or bairro_selecionado or horario_selecionado %}
+                    <a href="{% url 'celebracoes' %}" class="link-limpar">Limpar filtros</a>
+                {% endif %}
+            </div>
+
+            <form method="get" action="{% url 'celebracoes' %}" id="formulario-filtros" class="formulario-filtros">
+                {% if latitude is not None %}
+                    <input type="hidden" name="lat" id="campo-latitude" value="{{ latitude|stringformat:'f' }}">
+                {% else %}
+                    <input type="hidden" name="lat" id="campo-latitude">
+                {% endif %}
+
+                {% if longitude is not None %}
+                    <input type="hidden" name="lng" id="campo-longitude" value="{{ longitude|stringformat:'f' }}">
+                {% else %}
+                    <input type="hidden" name="lng" id="campo-longitude">
+                {% endif %}
+
+                <!-- Dia -->
+                <div class="campo-filtro">
+                    <label for="dia">Dia da semana</label>
+                    <select name="dia" id="dia">
+                        <option value="">
+                            {% if possui_localizacao %}Próximas celebrações{% else %}Celebrações de hoje{% endif %}
+                        </option>
+                        {% for valor, descricao in dias %}
+                            <option value="{{ valor }}" {% if dia_selecionado == valor %}selected{% endif %}>{{ descricao }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Horário -->
+                <div class="campo-filtro">
+                    <label for="horario_inicio">A partir do horário</label>
+                    <input type="time" name="horario_inicio" id="horario_inicio" value="{{ horario_selecionado }}">
+                </div>
+
+                <!-- Bairro -->
+                <div class="campo-filtro">
+                    <label for="bairro">Bairro da igreja</label>
+                    <select name="bairro" id="bairro">
+                        <option value="">Todos os bairros</option>
+                        {% for bairro in bairros %}
+                            <option value="{{ bairro }}" {% if bairro_selecionado == bairro %}selected{% endif %}>{{ bairro }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Categoria -->
+                <div class="campo-filtro">
+                    <label for="categoria">Tipo de celebração</label>
+                    <select name="categoria" id="categoria">
+                        <option value="">Todos os tipos</option>
+                        {% for valor, descricao in categorias %}
+                            <option value="{{ valor }}" {% if categoria_selecionada == valor %}selected{% endif %}>{{ descricao }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="acoes-filtros">
+                    <button type="submit" class="botao-filtrar">Buscar celebrações</button>
+                    <a href="{% url 'celebracoes' %}" class="botao-secundario">Limpar</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- TÍTULO DOS RESULTADOS -->
+        <section class="cabecalho-resultados">
+            <div>
+                {% if data_referencia %}
+                    <span>Programação do dia</span>
+                    <h2>Celebrações em {{ data_referencia|date:"d/m/Y" }}</h2>
+                {% else %}
+                    <span>Programação</span>
+                    <h2>Próximas celebrações</h2>
+                {% endif %}
+            </div>
+
+            <div class="ordenacao-atual">
+                {% if possui_localizacao and not data_referencia %}
+                    Ordenadas por data, horário e proximidade
+                {% elif possui_localizacao %}
+                    Ordenadas por proximidade e horário
+                {% else %}
+                    Ordenadas por horário
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- LISTAGEM -->
+        {% if celebracoes %}
+            <section class="grade-celebracoes">
+                {% for celebracao in celebracoes %}
+                    {% with igreja=celebracao.igreja %}
+                        <article class="cartao-celebracao">
+                            <!-- Imagem -->
+                            <div class="cartao-imagem">
+                                {% if igreja.imagem %}
+                                    <img src="{{ igreja.imagem.url }}" alt="{{ igreja.nome }}" loading="lazy">
+                                {% else %}
+                                    <div class="imagem-placeholder">
+                                        <span aria-hidden="true">✦</span>
+                                        <small>{{ igreja.nome }}</small>
+                                    </div>
+                                {% endif %}
+
+                                <div class="etiquetas-imagem">
+                                    <span class="etiqueta-categoria">{{ celebracao.get_categoria_display }}</span>
+                                    {% if celebracao.label_data %}
+                                        <span class="etiqueta-data">{{ celebracao.label_data }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Conteúdo -->
+                            <div class="cartao-conteudo">
+                                <div class="horario-celebracao">
+                                    <span class="horario-icone" aria-hidden="true">◷</span>
+                                    <div>
+                                        {% if celebracao.proximo_dt %}
+                                            <strong>{{ celebracao.proximo_dt|time:"H:i" }}</strong>
+                                            <span>{{ celebracao.proximo_dt|date:"d/m/Y" }}</span>
+                                        {% elif celebracao.horario_inicio %}
+                                            <strong>{{ celebracao.horario_inicio|time:"H:i" }}</strong>
+                                            <span>Horário de início</span>
+                                        {% else %}
+                                            <strong>Consultar</strong>
+                                            <span>Horário não informado</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <h3>{{ celebracao.nome }}</h3>
+                                <p class="nome-igreja">{{ igreja.nome }}</p>
+
+                                {% if celebracao.descricao_recorrencia_calculada %}
+                                    <p class="recorrencia">{{ celebracao.descricao_recorrencia_calculada }}</p>
+                                {% elif celebracao.descricao_recorrencia %}
+                                    <p class="recorrencia">{{ celebracao.descricao_recorrencia }}</p>
+                                {% endif %}
+
+                                <!-- Informações -->
+                                <div class="informacoes-igreja">
+                                    <div class="informacao-item">
+                                        <span aria-hidden="true">⌖</span>
+                                        <p>
+                                            {{ igreja.endereco }}
+                                            {% if igreja.bairro %}<br>{{ igreja.bairro }}{% endif %}
+                                            {% if igreja.cidade %} — {{ igreja.cidade }}{% endif %}
+                                        </p>
+                                    </div>
+
+                                    {% if celebracao.distancia_km is not None %}
+                                        <div class="informacao-item destaque-distancia">
+                                            <span aria-hidden="true">➜</span>
+                                            <p>Aproximadamente <strong>{{ celebracao.distancia_km }} km</strong> de você</p>
+                                        </div>
+                                    {% endif %}
+
+                                    {% if celebracao.exige_agendamento %}
+                                        <div class="informacao-item">
+                                            <span aria-hidden="true">✓</span>
+                                            <p>Esta celebração exige agendamento.</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                {% if celebracao.descricao %}
+                                    <p class="descricao-celebracao">{{ celebracao.descricao|truncatewords:24 }}</p>
+                                {% endif %}
+
+                                <!-- Botões -->
+                                <div class="acoes-cartao">
+                                    <a href="{{ igreja.get_absolute_url }}" class="botao-detalhes">Ver igreja</a>
+
+                                    {% if igreja.maps %}
+                                        <a href="{{ igreja.maps }}" target="_blank" rel="noopener noreferrer" class="botao-mapa" aria-label="Abrir localização da igreja no Google Maps">Ver mapa</a>
+                                    {% elif igreja.latitude is not None and igreja.longitude is not None %}
+                                        <a href="[https://www.google.com/maps?q=](https://www.google.com/maps?q=){{ igreja.latitude|stringformat:'f' }},{{ igreja.longitude|stringformat:'f' }}" target="_blank" rel="noopener noreferrer" class="botao-mapa" aria-label="Abrir localização da igreja no Google Maps">Ver mapa</a>
+                                    {% endif %}
+
+                                    {% if celebracao.exige_agendamento and igreja.link_whatsapp %}
+                                        <a href="{{ igreja.link_whatsapp }}" target="_blank" rel="noopener noreferrer" class="botao-whatsapp">Agendar</a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </article>
+                    {% endwith %}
+                {% endfor %}
+            </section>
+        {% endif %}
+    </div>
+
+{% if page_obj.has_other_pages %}
+<nav class="paginacao" aria-label="Navegação da página">
+    <ul class="paginacao-lista">
+        {% if page_obj.has_previous %}
+            <li class="paginacao-item">
+                <a href="?page=1{% if dia_selecionado %}&dia={{ dia_selecionado }}{% endif %}{% if categoria_selecionada %}&categoria={{ categoria_selecionada }}{% endif %}{% if bairro_selecionado %}&bairro={{ bairro_selecionado }}{% endif %}{% if horario_selecionado %}&horario_inicio={{ horario_selecionado }}{% endif %}{% if latitude %}&lat={{ latitude|stringformat:'f' }}{% endif %}{% if longitude %}&lng={{ longitude|stringformat:'f' }}{% endif %}" class="paginacao-link" aria-label="Primeira página">&laquo; primeira</a>
+            </li>
+            <li class="paginacao-item">
+                <a href="?page={{ page_obj.previous_page_number }}{% if dia_selecionado %}&dia={{ dia_selecionado }}{% endif %}{% if categoria_selecionada %}&categoria={{ categoria_selecionada }}{% endif %}{% if bairro_selecionado %}&bairro={{ bairro_selecionado }}{% endif %}{% if horario_selecionado %}&horario_inicio={{ horario_selecionado }}{% endif %}{% if latitude %}&lat={{ latitude|stringformat:'f' }}{% endif %}{% if longitude %}&lng={{ longitude|stringformat:'f' }}{% endif %}" class="paginacao-link" aria-label="Página anterior">anterior</a>
+            </li>
+        {% endif %}
+
+        <li class="paginacao-item paginacao-item-ativo">
+            <span class="paginacao-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+        </li>
+
+        {% if page_obj.has_next %}
+            <li class="paginacao-item">
+                <a href="?page={{ page_obj.next_page_number }}{% if dia_selecionado %}&dia={{ dia_selecionado }}{% endif %}{% if categoria_selecionada %}&categoria={{ categoria_selecionada }}{% endif %}{% if bairro_selecionado %}&bairro={{ bairro_selecionado }}{% endif %}{% if horario_selecionado %}&horario_inicio={{ horario_selecionado }}{% endif %}{% if latitude %}&lat={{ latitude|stringformat:'f' }}{% endif %}{% if longitude %}&lng={{ longitude|stringformat:'f' }}{% endif %}" class="paginacao-link" aria-label="Próxima página">próxima</a>
+            </li>
+            <li class="paginacao-item">
+                <a href="?page={{ page_obj.paginator.num_pages }}{% if dia_selecionado %}&dia={{ dia_selecionado }}{% endif %}{% if categoria_selecionada %}&categoria={{ categoria_selecionada }}{% endif %}{% if bairro_selecionado %}&bairro={{ bairro_selecionado }}{% endif %}{% if horario_selecionado %}&horario_inicio={{ horario_selecionado }}{% endif %}{% if latitude %}&lat={{ latitude|stringformat:'f' }}{% endif %}{% if longitude %}&lng={{ longitude|stringformat:'f' }}{% endif %}" class="paginacao-link" aria-label="Última página">última &raquo;</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+</main>
+
+
+{% endblock %}
+
+{% block js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const formulario = document.getElementById(
+            "formulario-filtros"
+        );
+
+        const campoLatitude = document.getElementById(
+            "campo-latitude"
+        );
+
+        const campoLongitude = document.getElementById(
+            "campo-longitude"
+        );
+
+        const statusLocalizacao = document.getElementById(
+            "status-localizacao"
+        );
+
+        const botaoLocalizacao = document.getElementById(
+            "botao-localizacao"
+        );
+
+        const botaoLocalizacaoVazio = document.getElementById(
+            "botao-localizacao-vazio"
+        );
+
+        const possuiLocalizacao = (
+            "{{ possui_localizacao|yesno:'true,false' }}"
+            === "true"
+        );
+
+        function alterarStatus(mensagem, erro = false) {
+            if (!statusLocalizacao) {
+                return;
+            }
+
+            statusLocalizacao.textContent = mensagem;
+
+            statusLocalizacao.classList.toggle(
+                "status-erro",
+                erro
+            );
+        }
+
+        function solicitarLocalizacao(automatico = false) {
+            if (!navigator.geolocation) {
+                alterarStatus(
+                    "Seu navegador não oferece suporte à localização.",
+                    true
+                );
+
+                return;
+            }
+
+            alterarStatus(
+                "Obtendo sua localização..."
+            );
+
+            if (botaoLocalizacao) {
+                botaoLocalizacao.disabled = true;
+                botaoLocalizacao.textContent = (
+                    "Localizando..."
+                );
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (posicao) {
+                    campoLatitude.value = (
+                        posicao.coords.latitude.toFixed(6)
+                    );
+
+                    campoLongitude.value = (
+                        posicao.coords.longitude.toFixed(6)
+                    );
+
+                    alterarStatus(
+                        "Localização encontrada. Atualizando resultados..."
+                    );
+
+                    formulario.submit();
+                },
+
+                function (erro) {
+                    let mensagem = (
+                        "Não foi possível obter sua localização."
+                    );
+
+                    if (erro.code === erro.PERMISSION_DENIED) {
+                        mensagem = (
+                            "A localização foi bloqueada. " +
+                            "Autorize o acesso nas configurações " +
+                            "do navegador."
+                        );
+                    }
+
+                    if (erro.code === erro.POSITION_UNAVAILABLE) {
+                        mensagem = (
+                            "Sua localização não está disponível no momento."
+                        );
+                    }
+
+                    if (erro.code === erro.TIMEOUT) {
+                        mensagem = (
+                            "A solicitação de localização demorou demais."
+                        );
+                    }
+
+                    alterarStatus(mensagem, true);
+
+                    if (botaoLocalizacao) {
+                        botaoLocalizacao.disabled = false;
+
+                        botaoLocalizacao.textContent = (
+                            possuiLocalizacao
+                            ? "Atualizar localização"
+                            : "Usar minha localização"
+                        );
+                    }
+
+                    if (!automatico) {
+                        console.warn(
+                            "Erro de geolocalização:",
+                            erro
+                        );
+                    }
+                },
+
+                {
+                    enableHighAccuracy: false,
+                    timeout: 10000,
+                    maximumAge: 300000
+                }
+            );
+        }
+
+        if (botaoLocalizacao) {
+            botaoLocalizacao.addEventListener(
+                "click",
+                function () {
+                    solicitarLocalizacao(false);
+                }
+            );
+        }
+
+        if (botaoLocalizacaoVazio) {
+            botaoLocalizacaoVazio.addEventListener(
+                "click",
+                function () {
+                    solicitarLocalizacao(false);
+                }
+            );
+        }
+
+        /*
+         * Solicita automaticamente apenas uma vez por aba.
+         * Caso o usuário negue, a página continua exibindo
+         * somente as celebrações do dia atual.
+         */
+        const chaveTentativa = (
+            "tentativaLocalizacaoCelebracoes"
+        );
+
+        const jaTentouLocalizacao = (
+            sessionStorage.getItem(chaveTentativa)
+        );
+
+        if (!possuiLocalizacao && !jaTentouLocalizacao) {
+            sessionStorage.setItem(
+                chaveTentativa,
+                "1"
+            );
+
+            solicitarLocalizacao(true);
+        }
+    });
+</script>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+

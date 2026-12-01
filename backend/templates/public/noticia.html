@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/detalhe_noticia.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="news-detail-page">
+
+    <!-- HERO DE NOTÍCIA (CABEÇALHO) -->
+    <header class="np-hero">
+        <div class="np-container np-container--narrow">
+            <div class="np-hero-meta">
+                {% if noticia.data %}
+                    <time class="np-date" datetime="{{ noticia.data|date:'Y-m-d' }}">
+                        {{ noticia.data|date:"d \d\e F \d\e Y" }}
+                    </time>
+                {% endif %}
+                <span class="np-category">Arquidiocese de Teresina</span>
+            </div>
+            <h1 class="np-title">{{ noticia.titulo|safe }}</h1>
+            
+            <div class="np-share-hint">
+                <div class="np-divider"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ARTIGO CENTRALIZADO -->
+    <div class="np-container np-container--narrow">
+        <article class="np-content-wrapper">
+
+            {% if noticia.imagem %}
+                <figure class="np-featured-figure">
+                    <img src="{{ noticia.imagem }}" alt="{{ noticia.titulo|striptags }}" class="np-featured-image">                    
+                </figure>
+            {% endif %}
+
+            <!-- CONTEÚDO DINÂMICO (WP CONTENT) -->
+            <div class="np-article-body">
+                {{ noticia.conteudo|safe }}
+            </div>
+
+            <footer class="np-article-footer">
+                <div class="np-divider"></div>
+                <p>Fonte original: <a href="{{ noticia.link_original }}" target="_blank" rel="noopener">Portal da Arquidiocese de Teresina</a></p>
+               
+            </footer>
+
+        </article>
+    </div>
+
+</main>
+{% endblock %}

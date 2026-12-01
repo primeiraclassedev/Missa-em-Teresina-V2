@@ -1,0 +1,401 @@
+{% extends 'base.html' %}
+{% load static l10n %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/igreja.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="{% static 'css/share-buttons.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="church-hero"
+    style="background-image: linear-gradient(rgba(12, 32, 54, 0.75), rgba(12, 32, 54, 0.75)), url('{% if igreja.imagem %}{{ igreja.imagem.url }}{% else %}{% static 'img/logo/logo_missa_em_teresina.png' %}{% endif %}');">
+    <div class="container">
+        <div class="church-hero-content">
+
+            <span class="church-category">
+                {% if igreja.paroquia %}
+                Paróquia
+                {% elif igreja.capela %}
+                Capela
+                {% else %}
+                Igreja
+                {% endif %}
+            </span>
+
+            <h1 class="church-name">{{ igreja.nome }}</h1>
+
+            <div class="church-location-brief">
+                <p>
+                    📍 {{ igreja.endereco }}
+                    {% if igreja.bairro %} - {{ igreja.bairro }}{% endif %}
+                    {% if igreja.cidade %}| {{ igreja.cidade }}{% endif %}
+                </p>
+            </div>
+
+            <div class="church-hero-actions">
+                {% if igreja.maps %}
+                <a href="{{ igreja.maps }}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Ver no Google Maps
+                </a>
+                {% endif %}
+            </div>
+
+                          <div class="share-buttons" id="igreja">
+                    <span class="share-label"></span>
+
+                    <a href="#" class="share-btn whatsapp" id="share-whatsapp" title="Compartilhar no WhatsApp"
+                        aria-label="Compartilhar no WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" class="share-btn facebook" id="share-facebook" title="Compartilhar no Facebook"
+                        aria-label="Compartilhar no Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="share-btn twitter" id="share-twitter" title="Compartilhar no Twitter"
+                        aria-label="Compartilhar no Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" class="share-btn telegram" id="share-telegram" title="Compartilhar no Telegram"
+                        aria-label="Compartilhar no Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <button class="share-btn copy" id="share-copy" title="Copiar link" aria-label="Copiar link">
+                        <i class="fa-solid fa-link"></i>
+                    </button>
+                </div>
+        </div>
+    </div>
+</section>
+
+<section class="church-details section-padding">
+    <div class="container">
+        <div class="church-main-grid">
+
+            <div class="church-info-column">
+
+                <div class="info-card">
+                    <h3>
+                        Sobre a
+                        {% if igreja.paroquia %}
+                        Paróquia
+                        {% elif igreja.capela %}
+                        Capela
+                        {% else %}
+                        Igreja
+                        {% endif %}
+                    </h3>
+
+                    {% if clerigos %}
+                    <div class="info-item">
+                        <span class="info-icon">
+                            <i class="fa-solid fa-person-praying"></i>
+                        </span>
+
+                        <div class="clerigos-block">
+                            <strong>Padre(s) Responsável(is)</strong>
+
+                            <div class="clerigos-list">
+                                {% for clerigo in clerigos %}
+                                <a href="{{ clerigo.get_absolute_url }}" class="clerigo-item">
+                                    <span class="clerigo-name">{{ clerigo.nome }}</span>
+                                    <span class="clerigo-action">
+                                        Ver <i class="fa-solid fa-chevron-right"></i>
+                                    </span>
+                                </a>
+                                {% empty %}
+                                <p class="clerigo-empty">Informação em atualização.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% elif igreja.sacerdotes %}
+                    <div class="info-item">
+                        <span class="info-icon">
+                            <i class="fa-solid fa-person-praying"></i>
+                        </span>
+                        <div class="clerigos-block">
+                            <strong>Padre(s)</strong>
+                            <p class="text-secondary mb-0">{{ igreja.sacerdotes }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if igreja.telefone %}
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <div>
+                            <strong>Telefone(s)</strong>
+                            <p>{{ igreja.telefone }}</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="info-item">
+                        <span class="info-icon"><i class="fa-solid fa-church"></i></span>
+                        <div>
+                            <strong>Endereço</strong>
+                            <p>
+                                {{ igreja.endereco }}
+                                {% if igreja.bairro %} - {{ igreja.bairro }}{% endif %}
+                                {% if igreja.cidade %}, {{ igreja.cidade }}{% endif %}
+                            </p>
+                        </div>
+                    </div>
+
+                    {% if igreja.email %}
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <div>
+                            <strong>E-mail</strong>
+                            <p><a href="mailto:{{ igreja.email }}">{{ igreja.email }}</a></p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="info-item">
+                        <span class="info-icon">🚪</span>
+                        <div>
+                            <strong>Aberta ao público</strong>
+                            <p>
+                                {% if igreja.aberta_ao_publico %}
+                                Sim
+                                {% else %}
+                                Não informado
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {% if igreja.link_instagram or igreja.facebook or igreja.link_whatsapp or igreja.youtube or igreja.site %}
+                <div class="social-links-container">
+                    <h3>Canais Oficiais</h3>
+
+                    <div class="social-buttons-grid">
+
+                        {% if igreja.link_instagram %}
+                        <a href="{{ igreja.link_instagram }}" target="_blank" rel="noopener noreferrer"
+                            class="social-btn instagram">
+                            <i class="fa-brands fa-instagram fa-2x"></i>
+                        </a>
+                        {% endif %}
+
+                        {% if igreja.facebook %}
+                        <a href="{{ igreja.facebook }}" target="_blank" rel="noopener noreferrer"
+                            class="social-btn facebook_meta">
+                            <i class="fa-brands fa-facebook fa-2x"></i>
+                        </a>
+                        {% endif %}
+
+                        {% if igreja.link_whatsapp %}
+                        <a href="{{ igreja.link_whatsapp }}" target="_blank" rel="noopener noreferrer"
+                            class="social-btn whatsapp">
+                            <i class="fa-brands fa-whatsapp fa-2x"></i>
+                        </a>
+                        {% endif %}
+
+                        {% if igreja.youtube %}
+                        <a href="{{ igreja.youtube }}" target="_blank" rel="noopener noreferrer"
+                            class="social-btn youtube">
+                            <i class="fa-brands fa-youtube fa-2x"></i>
+                        </a>
+                        {% endif %}
+
+                        {% if igreja.site %}
+                        <a href="{{ igreja.site }}" target="_blank" rel="noopener noreferrer"
+                            class="social-btn website">
+                            <i class="fa-solid fa-globe fa-2x"></i>
+                        </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+
+            <div class="church-schedule-column">
+
+                <div class="schedule-container">
+
+                    <div class="schedule-header">
+                        <span class="icon">🕒</span>
+                        <h2>Horários das Celebrações</h2>
+                    </div>
+
+                    {% if grupos_celebracao %}
+                    {% for grupo in grupos_celebracao %}
+
+                    <div class="schedule-group">
+                        <div class="group-title">
+                            <span class="gold-dot"></span>
+                            <h3>{{ grupo.categoria }}</h3>
+                        </div>
+
+                        <div class="schedule-list">
+                            {% for dia in grupo.dias %}
+                            <div class="schedule-row {% if dia.dia_slug == 'domingo' %}highlight{% endif %}">
+                                <span>
+                                    {% if dia.nome %}<small>{{ dia.nome }}</small><br>{% endif %}
+                                    <small>{{ dia.dia }}</small>
+
+                                    {% if dia.exige_agendamento %}
+                                    <br><small>Exige agendamento</small>
+                                    {% endif %}
+                                </span>
+
+                                <strong>
+                                    {% for horario in dia.horarios %}
+                                    {{ horario }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </strong>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {% endfor %}
+                    {% else %}
+                    <div class="schedule-empty">
+                        <p>Ainda não há horários de celebrações cadastrados para esta igreja.</p>
+                    </div>
+                    {% endif %}
+
+                    {% if google_maps_embed_url %}
+                    <div class="church-map-container">
+                        <h3>Localização</h3>
+
+                        <iframe src="{{ google_maps_embed_url }}" width="100%" height="260" style="border:0;"
+                            allowfullscreen loading="lazy"></iframe>
+
+                        <a href="{{ igreja.maps|default:google_maps_directions_url }}"
+                            target="_blank" class="btn btn-gold full-width">
+                            Como chegar
+                        </a>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block js %}
+
+
+<script>
+   document.addEventListener('DOMContentLoaded', function () {
+
+    const whatsapp = document.getElementById('share-whatsapp');
+    const facebook = document.getElementById('share-facebook');
+    const twitter = document.getElementById('share-twitter');
+    const telegram = document.getElementById('share-telegram');
+    const copy = document.getElementById('share-copy');
+
+    const churchNameElement = document.querySelector('.church-name');
+    const nomeIgreja = churchNameElement
+        ? churchNameElement.textContent.trim()
+        : 'igreja';
+
+    const currentUrl = window.location.href;
+    const text = `Confira horários de celebrações da ${nomeIgreja}: ${currentUrl}`;
+    const twitterText = `Confira os horários de celebrações da ${nomeIgreja}.`;
+
+    if (whatsapp) {
+        whatsapp.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (facebook) {
+        facebook.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (twitter) {
+        twitter.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(twitterText)}&url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (telegram) {
+        telegram.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (copy) {
+        copy.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await navigator.clipboard.writeText(currentUrl);
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+
+            } catch (error) {
+
+                console.error('Erro ao copiar:', error);
+
+                const input = document.createElement('input');
+                input.value = currentUrl;
+
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                input.remove();
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+            }
+        });
+    }
+
+});
+</script>
+
+<script>
+    const botaoFacebook = document.getElementByClassName('.facebook_meta');
+    botaoFacebook.style.backgroundColor = '#4267B2;';
+
+</script>
+<script type="application/ld+json">
+{{ igreja.get_schema_json|safe }}
+</script>
+{% endblock %}

@@ -1,0 +1,1127 @@
+{% extends 'base.html' %}
+{% load static %}
+
+<meta name="description" content="Página não encontrada">
+<title>Erro 404 - Página não encontrada</title>
+
+{% block css %}
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700;900&display=swap');
+
+    .error-404-wrapper {
+        --primary: #0C2036;
+        --secondary: #1E3A5F;
+        --support: #4D7FB8;
+        --accent: #D4A72C;
+        --bg-light: #F4F1E8;
+        --text-main: #2D3748;
+        --text-secondary: #6B7280;
+        --white: #FFFFFF;
+        --serif: "Playfair Display", serif;
+        --sans: "Inter", sans-serif;
+        --transition: all 0.3s ease;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background-color: var(--bg-light);
+        padding: 20px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .error-container {
+        max-width: 600px;
+        width: 100%;
+        background: var(--white);
+        padding: 3rem 2rem;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        border-top: 6px solid var(--accent);
+    }
+
+    .svg-container {
+        width: 220px;
+        height: 220px;
+        margin: 0 auto 1.5rem;
+    }
+
+    #lantern-light {
+        fill: var(--accent);
+        filter: drop-shadow(0 0 8px var(--accent));
+        animation: flicker 2s infinite;
+    }
+
+    @keyframes flicker {
+
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        30% {
+            opacity: 0.7;
+            transform: scale(0.95);
+        }
+
+        50% {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        70% {
+            opacity: 0.6;
+            transform: scale(0.9);
+        }
+
+        85% {
+            opacity: 1;
+            transform: scale(1.02);
+        }
+    }
+
+    .error-code {
+        font-family: var(--serif);
+        font-size: 6rem;
+        font-weight: 900;
+        color: var(--primary);
+        line-height: 1;
+        margin: 0;
+        letter-spacing: -2px;
+    }
+
+    .error-title {
+        font-family: var(--serif);
+        font-size: 1.75rem;
+        color: var(--secondary);
+        margin: 0.5rem 0 1rem;
+    }
+
+    .error-message {
+        font-family: var(--sans);
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .btn-home {
+        display: inline-block;
+        background-color: var(--primary);
+        color: var(--white);
+        font-family: var(--sans);
+        font-weight: 600;
+        text-decoration: none;
+        padding: 12px 32px;
+        border-radius: 8px;
+        transition: var(--transition);
+        border: 2px solid transparent;
+        cursor: pointer;
+    }
+
+    .btn-home:hover {
+        background-color: var(--secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(12, 32, 54, 0.2);
+    }
+
+    .jump-hint {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--support);
+        font-style: italic;
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .jump-hint.visible {
+        opacity: 1;
+    }
+
+    .imagem-erro-404 {
+        display: block;
+        width: min(100%, 430px);
+        height: auto;
+        margin: 0 auto;
+        filter: drop-shadow(0 18px 25px rgba(3, 15, 27, 0.22));
+    }
+
+    @media (max-width: 480px) {
+        .error-code {
+            font-size: 4rem;
+        }
+
+        .error-title {
+            font-size: 1.4rem;
+        }
+
+        .error-container {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+
+<main class="error-404-wrapper">
+    <div class="error-container">
+        <div class="svg-container">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+                <title id="title">São Longuinho com lanterna</title>
+
+                <desc id="desc">
+                    Ilustração de São Longuinho segurando uma lanterna com chama animada,
+                    criada para uma página de erro 404.
+                </desc>
+
+                <defs>
+                    <!-- Gradiente da capa -->
+                    <linearGradient id="cloakGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#274E78" />
+                        <stop offset="48%" stop-color="#163654" />
+                        <stop offset="100%" stop-color="#091D31" />
+                    </linearGradient>
+
+                    <linearGradient id="cloakHighlight" x1="0" y1="0" x2="0.85" y2="1">
+                        <stop offset="0%" stop-color="#537FA7" stop-opacity=".72" />
+                        <stop offset="45%" stop-color="#294F73" stop-opacity=".28" />
+                        <stop offset="100%" stop-color="#0A1B2D" stop-opacity="0" />
+                    </linearGradient>
+
+                    <!-- Pele -->
+                    <linearGradient id="skinGradient" x1="0.2" y1="0" x2="0.85" y2="1">
+                        <stop offset="0%" stop-color="#D8A47D" />
+                        <stop offset="52%" stop-color="#B97856" />
+                        <stop offset="100%" stop-color="#75452F" />
+                    </linearGradient>
+
+                    <!-- Metal -->
+                    <linearGradient id="metalGradient" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#5F7890" />
+                        <stop offset="45%" stop-color="#B8C6D2" />
+                        <stop offset="65%" stop-color="#50697F" />
+                        <stop offset="100%" stop-color="#273E54" />
+                    </linearGradient>
+
+                    <!-- Dourado -->
+                    <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFF2B1" />
+                        <stop offset="35%" stop-color="#E9C65B" />
+                        <stop offset="72%" stop-color="#B57B17" />
+                        <stop offset="100%" stop-color="#6C4309" />
+                    </linearGradient>
+
+                    <!-- Vidro da lanterna -->
+                    <radialGradient id="lanternGlass" cx="50%" cy="45%" r="65%">
+                        <stop offset="0%" stop-color="#FFFBE6" />
+                        <stop offset="35%" stop-color="#FFE7A0" />
+                        <stop offset="70%" stop-color="#E4A52E" />
+                        <stop offset="100%" stop-color="#7B4209" />
+                    </radialGradient>
+
+                    <!-- Aura da luz -->
+                    <radialGradient id="lightAura" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFF7C8" stop-opacity=".82" />
+                        <stop offset="40%" stop-color="#F4C85B" stop-opacity=".34" />
+                        <stop offset="100%" stop-color="#D49A26" stop-opacity="0" />
+                    </radialGradient>
+
+                    <!-- Aura do halo -->
+                    <radialGradient id="haloAura" cx="50%" cy="50%" r="50%">
+                        <stop offset="62%" stop-color="#D4A72C" stop-opacity="0" />
+                        <stop offset="80%" stop-color="#D4A72C" stop-opacity=".14" />
+                        <stop offset="100%" stop-color="#D4A72C" stop-opacity="0" />
+                    </radialGradient>
+
+                    <!-- Sombra -->
+                    <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+                        <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#04111E" flood-opacity=".42" />
+                    </filter>
+
+                    <!-- Brilho dourado -->
+                    <filter id="goldGlow" x="-120%" y="-120%" width="340%" height="340%">
+                        <feGaussianBlur stdDeviation="9" result="blur" />
+
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    <!-- Desfoque da sombra no chão -->
+                    <filter id="subtleBlur" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="2.4" />
+                    </filter>
+
+                    <!-- Brilho da chama -->
+                    <filter id="flameGlow" x="-180%" y="-180%" width="460%" height="460%">
+                        <feGaussianBlur stdDeviation="3.2" result="flameBlur" />
+
+                        <feColorMatrix in="flameBlur" type="matrix" values="
+                    1 0 0 0 0.30
+                    0 0.78 0 0 0.16
+                    0 0 0.28 0 0
+                    0 0 0 1 0
+                " result="warmGlow" />
+
+                        <feMerge>
+                            <feMergeNode in="warmGlow" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    <!-- Limite interno do vidro -->
+                    <clipPath id="lanternWindow">
+                        <rect x="282" y="187" width="39" height="58" rx="8" />
+                    </clipPath>
+
+                    <style>
+                        /*
+             * Aura externa da lanterna
+             */
+                        .lantern-aura {
+                            transform-box: fill-box;
+                            transform-origin: center;
+                            animation: lanternPulse 3.4s ease-in-out infinite;
+                        }
+
+                        /*
+             * Halo
+             */
+                        .halo-ring {
+                            transform-box: fill-box;
+                            transform-origin: center;
+                            animation: haloBreath 5.5s ease-in-out infinite;
+                        }
+
+                        /*
+             * Brilho da chama
+             */
+                        .flame-glow {
+                            transform-box: fill-box;
+                            transform-origin: 50% 70%;
+                            animation: flameGlowPulse 1.45s ease-in-out infinite;
+                        }
+
+                        /*
+             * Chama externa
+             */
+                        .flame-outer {
+                            transform-box: fill-box;
+                            transform-origin: 50% 100%;
+                            animation: flameOuterMove 1.18s ease-in-out infinite;
+                        }
+
+                        /*
+             * Chama intermediária
+             */
+                        .flame-inner {
+                            transform-box: fill-box;
+                            transform-origin: 50% 100%;
+                            animation: flameInnerMove .83s ease-in-out infinite alternate;
+                        }
+
+                        /*
+             * Núcleo da chama
+             */
+                        .flame-core {
+                            transform-box: fill-box;
+                            transform-origin: 50% 100%;
+                            animation: flameCoreMove .64s ease-in-out infinite alternate;
+                        }
+
+                        @keyframes lanternPulse {
+
+                            0%,
+                            100% {
+                                opacity: .58;
+                                transform: scale(.94);
+                            }
+
+                            50% {
+                                opacity: .96;
+                                transform: scale(1.08);
+                            }
+                        }
+
+                        @keyframes haloBreath {
+
+                            0%,
+                            100% {
+                                opacity: .70;
+                            }
+
+                            50% {
+                                opacity: 1;
+                            }
+                        }
+
+                        @keyframes flameGlowPulse {
+
+                            0%,
+                            100% {
+                                opacity: .30;
+                                transform: scale(.86);
+                            }
+
+                            35% {
+                                opacity: .55;
+                                transform: scale(1.08);
+                            }
+
+                            68% {
+                                opacity: .40;
+                                transform: scale(.96);
+                            }
+                        }
+
+                        @keyframes flameOuterMove {
+
+                            0%,
+                            100% {
+                                transform:
+                                    translate(0, 0) rotate(-1.5deg) scaleX(.96) scaleY(.96);
+                            }
+
+                            24% {
+                                transform:
+                                    translate(-.8px, -.8px) rotate(-5deg) scaleX(.90) scaleY(1.08);
+                            }
+
+                            52% {
+                                transform:
+                                    translate(.7px, -1.8px) rotate(4deg) scaleX(1.03) scaleY(1.13);
+                            }
+
+                            78% {
+                                transform:
+                                    translate(-.3px, -.5px) rotate(-2deg) scaleX(.94) scaleY(1.02);
+                            }
+                        }
+
+                        @keyframes flameInnerMove {
+                            0% {
+                                opacity: .82;
+
+                                transform:
+                                    translate(-.4px, 0) rotate(-4deg) scale(.94, .91);
+                            }
+
+                            100% {
+                                opacity: 1;
+
+                                transform:
+                                    translate(.6px, -1.2px) rotate(4deg) scale(1.05, 1.16);
+                            }
+                        }
+
+                        @keyframes flameCoreMove {
+                            0% {
+                                opacity: .72;
+
+                                transform:
+                                    translate(.2px, 0) rotate(3deg) scale(.88, .90);
+                            }
+
+                            100% {
+                                opacity: 1;
+
+                                transform:
+                                    translate(-.35px, -.9px) rotate(-3deg) scale(1.03, 1.12);
+                            }
+                        }
+
+                        /*
+             * Desativa as animações quando o visitante
+             * configurou redução de movimento.
+             */
+                        @media (prefers-reduced-motion: reduce) {
+
+                            .lantern-aura,
+                            .halo-ring,
+                            .flame-glow,
+                            .flame-outer,
+                            .flame-inner,
+                            .flame-core {
+                                animation: none;
+                            }
+                        }
+                    </style>
+                </defs>
+
+                <!-- Sombra no chão -->
+                <ellipse cx="201" cy="353" rx="118" ry="20" fill="#071725" opacity=".24" filter="url(#subtleBlur)" />
+
+                <!-- Halo -->
+                <g class="halo-ring">
+                    <circle cx="190" cy="118" r="91" fill="url(#haloAura)" />
+
+                    <circle cx="190" cy="118" r="69" fill="none" stroke="url(#goldGradient)" stroke-width="3.2"
+                        opacity=".94" />
+
+                    <circle cx="190" cy="118" r="75" fill="none" stroke="#E7C45F" stroke-width="1"
+                        stroke-dasharray="2 8" opacity=".36" />
+                </g>
+
+                <!-- Lança de São Longuinho -->
+                <g transform="rotate(-5 264 199)" filter="url(#softShadow)">
+                    <path d="M262 44 L273 65 L266 72 L255 64 Z" fill="url(#metalGradient)" />
+
+                    <rect x="260.5" y="64" width="7" height="269" rx="3.5" fill="url(#metalGradient)" />
+
+                    <path d="M258 329 Q264 341 270 329" fill="none" stroke="#8BA0B2" stroke-width="3"
+                        stroke-linecap="round" />
+                </g>
+
+                <!-- Figura -->
+                <g filter="url(#softShadow)">
+                    <!-- Capa externa -->
+                    <path d="
+                M121 203
+                Q142 174 170 166
+                Q193 158 216 168
+                Q246 179 263 211
+                Q279 240 283 326
+                Q235 348 186 348
+                Q136 348 89 326
+                Q95 250 121 203
+                Z
+            " fill="url(#cloakGradient)" />
+
+                    <!-- Dobra iluminada da capa -->
+                    <path d="
+                M126 207
+                Q158 184 184 181
+                Q154 219 145 270
+                Q139 307 143 337
+                Q115 333 91 323
+                Q98 251 126 207
+                Z
+            " fill="url(#cloakHighlight)" opacity=".8" />
+
+                    <!-- Ombro -->
+                    <path d="
+                M127 206
+                Q139 169 165 151
+                Q187 137 214 151
+                Q239 166 251 207
+                Q219 188 190 190
+                Q159 188 127 206
+                Z
+            " fill="#102B46" />
+
+                    <!-- Capuz -->
+                    <path d="
+                M139 189
+                Q156 151 190 145
+                Q223 151 240 189
+                Q214 174 190 176
+                Q165 174 139 189
+                Z
+            " fill="#0B223A" />
+
+                    <!-- Pescoço -->
+                    <path d="
+                M174 157
+                L174 181
+                Q190 192 206 181
+                L206 157
+                Z
+            " fill="url(#skinGradient)" />
+
+                    <!-- Cabeça -->
+                    <path d="
+                M157 104
+                Q159 72 188 64
+                Q218 70 223 104
+                L218 136
+                Q208 164 190 166
+                Q170 164 162 136
+                Z
+            " fill="url(#skinGradient)" />
+
+                    <!-- Cabelo -->
+                    <path d="
+                M158 110
+                Q151 74 184 61
+                Q220 62 226 97
+                Q212 86 197 89
+                Q177 80 160 99
+                Z
+            " fill="#17202A" />
+
+                    <path d="
+                M158 108
+                Q154 129 163 142
+                Q158 145 154 137
+                Q148 121 158 108
+                Z
+            " fill="#17202A" />
+
+                    <path d="
+                M222 101
+                Q228 120 218 144
+                Q226 141 229 128
+                Q232 112 222 101
+                Z
+            " fill="#17202A" />
+
+                    <!-- Barba -->
+                    <path d="
+                M164 127
+                Q172 156 190 160
+                Q209 155 217 127
+                Q212 162 190 170
+                Q168 163 164 127
+                Z
+            " fill="#2A2A2A" opacity=".78" />
+
+                    <!-- Sombra do rosto -->
+                    <path d="
+                M190 74
+                Q207 80 214 103
+                Q217 126 205 148
+                Q198 159 190 162
+                Z
+            " fill="#6E3E2A" opacity=".19" />
+
+                    <!-- Sobrancelhas -->
+                    <path d="M169 107 Q178 102 184 108" fill="none" stroke="#4B2F25" stroke-width="2.4"
+                        stroke-linecap="round" />
+
+                    <path d="M197 108 Q206 102 212 108" fill="none" stroke="#4B2F25" stroke-width="2.4"
+                        stroke-linecap="round" />
+
+                    <!-- Olhos -->
+                    <circle cx="179" cy="111" r="2.2" fill="#1A1817" />
+
+                    <circle cx="204" cy="111" r="2.2" fill="#1A1817" />
+
+                    <!-- Nariz -->
+                    <path d="M191 111 Q187 126 192 128" fill="none" stroke="#754A38" stroke-width="2"
+                        stroke-linecap="round" />
+
+                    <!-- Boca -->
+                    <path d="M182 140 Q191 145 201 139" fill="none" stroke="#4A2B24" stroke-width="2.4"
+                        stroke-linecap="round" />
+
+                    <!-- Túnica -->
+                    <path d="
+                M158 184
+                Q189 200 222 184
+                L235 322
+                Q190 338 145 322
+                Z
+            " fill="#ECE6D6" />
+
+                    <path d="M188 192 L188 326" stroke="#CFC4AD" stroke-width="3" opacity=".75" />
+
+                    <path d="M173 188 Q190 211 207 188" fill="none" stroke="#D6C9AF" stroke-width="4" />
+
+                    <!-- Faixa -->
+                    <path d="
+                M145 272
+                Q190 286 235 272
+                L237 291
+                Q190 307 143 291
+                Z
+            " fill="#7E271F" />
+
+                    <path d="
+                M190 282
+                L205 332
+                L189 340
+                L176 331
+                Z
+            " fill="#6B201A" />
+
+                    <path d="M190 282 L190 339" stroke="#C18474" stroke-width="2" opacity=".45" />
+
+                    <!-- Braço esquerdo -->
+                    <path d="
+                M128 208
+                Q109 230 107 265
+                Q108 293 127 308
+                L148 291
+                Q134 277 137 253
+                Q141 229 154 214
+                Z
+            " fill="#183A59" />
+
+                    <path d="M113 264 Q125 272 137 265" fill="none" stroke="#426B8D" stroke-width="3" opacity=".6" />
+
+                    <!-- Mão esquerda -->
+                    <path d="
+                M120 299
+                Q126 289 139 289
+                Q149 291 152 300
+                Q146 313 136 317
+                Q124 313 120 299
+                Z
+            " fill="url(#skinGradient)" />
+
+                    <!-- Braço direito -->
+                    <path d="
+                M226 204
+                Q253 212 269 238
+                Q278 255 281 278
+                L259 285
+                Q253 263 239 252
+                Q228 242 216 233
+                Z
+            " fill="#173754" />
+
+                    <path d="M243 222 Q254 247 260 275" fill="none" stroke="#477190" stroke-width="3" opacity=".5" />
+
+                    <!-- Mão direita -->
+                    <path d="
+                M258 271
+                Q268 264 279 270
+                Q286 278 281 289
+                Q270 295 261 289
+                Q256 281 258 271
+                Z
+            " fill="url(#skinGradient)" />
+
+                    <path d="M266 275 Q271 282 279 282" fill="none" stroke="#81503B" stroke-width="1.8"
+                        stroke-linecap="round" />
+                </g>
+
+                <!-- Suporte da lanterna -->
+                <g>
+                    <path d="M276 278 L295 278 L298 176" fill="none" stroke="url(#metalGradient)" stroke-width="7"
+                        stroke-linecap="round" />
+
+                    <path d="M297 176 Q298 160 311 156 Q324 158 326 173" fill="none" stroke="url(#metalGradient)"
+                        stroke-width="6" stroke-linecap="round" />
+                </g>
+
+                <!-- Aura luminosa -->
+                <circle class="lantern-aura" cx="302" cy="216" r="76" fill="url(#lightAura)" filter="url(#goldGlow)" />
+
+                <!-- Lanterna -->
+                <g filter="url(#softShadow)">
+                    <!-- Parte superior -->
+                    <path d="M281 184 L290 169 L313 169 L323 184 Z" fill="url(#metalGradient)" />
+
+                    <!-- Alça -->
+                    <path d="M289 169 Q301 154 314 169" fill="none" stroke="#8298AA" stroke-width="5"
+                        stroke-linecap="round" />
+
+                    <!-- Corpo -->
+                    <rect x="275" y="181" width="54" height="72" rx="10" fill="#172C3B" stroke="#8396A5"
+                        stroke-width="2.2" />
+
+                    <!-- Vidro -->
+                    <rect x="282" y="187" width="39" height="58" rx="8" fill="url(#lanternGlass)" />
+
+                    <!-- Interior da lanterna -->
+                    <g clip-path="url(#lanternWindow)">
+                        <circle cx="301.5" cy="218" r="27" fill="#FFF8D0" opacity=".20" />
+
+                        <!-- Brilho pulsante da chama -->
+                        <ellipse class="flame-glow" cx="302" cy="222" rx="13" ry="21" fill="#FFD869" opacity=".42"
+                            filter="url(#flameGlow)" />
+
+                        <!-- Chama externa -->
+                        <path class="flame-outer" d="
+                    M301.5 239
+                    C292 232 290 222 296 214
+                    C299 210 302 207 302 201
+                    C309 209 314 214 314 222
+                    C314 232 308 238 301.5 239
+                    Z
+                " fill="#FFF7CB" filter="url(#flameGlow)" />
+
+                        <!-- Chama intermediária -->
+                        <path class="flame-inner" d="
+                    M302 237
+                    C296 232 296 225 299 220
+                    C302 216 304 214 304 210
+                    C309 216 311 221 310 226
+                    C309 233 306 236 302 237
+                    Z
+                " fill="#F7B82D" />
+
+                        <!-- Núcleo da chama -->
+                        <path class="flame-core" d="
+                    M302 235
+                    C299 231 300 226 302 223
+                    C304 221 305 219 305 217
+                    C308 222 308 227 306 231
+                    C305 233 304 235 302 235
+                    Z
+                " fill="#FFF2A8" />
+
+                        <!-- Reflexos do vidro -->
+                        <path d="M283 205 L321 205 M283 228 L321 228" stroke="#FFF5C2" stroke-width="1.2"
+                            opacity=".34" />
+                    </g>
+
+                    <!-- Grades horizontais -->
+                    <path d="M274 190 L330 190 M274 245 L330 245" stroke="#304B5E" stroke-width="5" />
+
+                    <!-- Grades verticais -->
+                    <path d="M289 181 L289 253 M316 181 L316 253" stroke="#334F62" stroke-width="4" />
+
+                    <!-- Base da lanterna -->
+                    <path d="M280 253 L324 253 L317 262 L287 262 Z" fill="url(#metalGradient)" />
+                </g>
+
+                <!-- Pequenos pontos de luz -->
+                <g fill="#F9D978">
+                    <circle cx="337" cy="183" r="2.2" opacity=".65" />
+                    <circle cx="347" cy="204" r="1.4" opacity=".42" />
+                    <circle cx="339" cy="234" r="1.8" opacity=".5" />
+                    <circle cx="263" cy="189" r="1.5" opacity=".36" />
+                </g>
+
+                <!-- Caminho inferior -->
+                <path d="
+            M82 344
+            Q126 327 160 344
+            Q198 362 238 342
+            Q270 327 319 344
+        " fill="none" stroke="#D4A72C" stroke-width="1.8" stroke-linecap="round" opacity=".38" />
+            </svg>
+
+        </div>
+
+        <h1 class="error-code">404</h1>
+        <h2 class="error-title">Onde foi parar esta página?</h2>
+
+        <p class="error-message">
+            Parece que o link que você procura se escondeu em algum canto da Teresina eterna. <br>
+        Não se aperreie! Já pedimos uma intercessão a <strong>São Longuinho</strong> para nos ajudar a encontrar.
+            Enquanto ele procura, que tal retornar ao caminho principal?
+        </p>
+
+        <a href="/" class="btn-home" id="homeBtn">Voltar para o Início</a>
+
+        <p class="jump-hint" id="jumpHint">Se encontrar, não esqueça dos três pulinhos!</p>
+    </div>
+</main>
+{% endblock %}
+
+{% block js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('homeBtn');
+    const hint = document.getElementById('jumpHint');
+
+    const lanternLight = document.getElementById('lantern-light');
+    const flameOuter = document.querySelector('.flame-outer');
+    const flameInner = document.querySelector('.flame-inner');
+    const flameCore = document.querySelector('.flame-core');
+    const flameGlow = document.querySelector('.flame-glow');
+    const lanternAura = document.querySelector('.lantern-aura');
+
+    /*
+     * Funções auxiliares
+     */
+    const random = (min, max) => Math.random() * (max - min) + min;
+
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    /*
+     * Botão e mensagem de ajuda
+     */
+    if (btn && hint) {
+        btn.addEventListener('mouseenter', () => {
+            hint.classList.add('visible');
+        });
+
+        btn.addEventListener('mouseleave', () => {
+            hint.classList.remove('visible');
+        });
+
+        btn.addEventListener('focus', () => {
+            hint.classList.add('visible');
+        });
+
+        btn.addEventListener('blur', () => {
+            hint.classList.remove('visible');
+        });
+    }
+
+    /*
+     * Animação natural da chama
+     */
+    function animateFlame(element, settings = {}) {
+        if (!element || prefersReducedMotion) {
+            return;
+        }
+
+        const {
+            minDuration = 450,
+            maxDuration = 950,
+            minScaleX = 0.88,
+            maxScaleX = 1.08,
+            minScaleY = 0.92,
+            maxScaleY = 1.18,
+            maxRotation = 5,
+            maxMovementX = 1.2,
+            maxMovementY = 2,
+            minOpacity = 0.75,
+            maxOpacity = 1
+        } = settings;
+
+        const duration = random(minDuration, maxDuration);
+
+        const startRotation = random(-maxRotation, maxRotation);
+        const middleRotation = random(-maxRotation, maxRotation);
+        const endRotation = random(-maxRotation, maxRotation);
+
+        const animation = element.animate(
+            [
+                {
+                    transform: `
+                        translate(
+                            ${random(-maxMovementX, maxMovementX)}px,
+                            ${random(-maxMovementY, 0)}px
+                        )
+                        rotate(${startRotation}deg)
+                        scale(
+                            ${random(minScaleX, maxScaleX)},
+                            ${random(minScaleY, maxScaleY)}
+                        )
+                    `,
+                    opacity: random(minOpacity, maxOpacity)
+                },
+                {
+                    transform: `
+                        translate(
+                            ${random(-maxMovementX, maxMovementX)}px,
+                            ${random(-maxMovementY, 0)}px
+                        )
+                        rotate(${middleRotation}deg)
+                        scale(
+                            ${random(minScaleX, maxScaleX)},
+                            ${random(minScaleY, maxScaleY)}
+                        )
+                    `,
+                    opacity: random(minOpacity, maxOpacity)
+                },
+                {
+                    transform: `
+                        translate(
+                            ${random(-maxMovementX, maxMovementX)}px,
+                            ${random(-maxMovementY, 0)}px
+                        )
+                        rotate(${endRotation}deg)
+                        scale(
+                            ${random(minScaleX, maxScaleX)},
+                            ${random(minScaleY, maxScaleY)}
+                        )
+                    `,
+                    opacity: random(minOpacity, maxOpacity)
+                }
+            ],
+            {
+                duration,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+
+        animation.addEventListener(
+            'finish',
+            () => animateFlame(element, settings),
+            { once: true }
+        );
+    }
+
+    /*
+     * Chama externa: movimento mais amplo e lento
+     */
+    animateFlame(flameOuter, {
+        minDuration: 650,
+        maxDuration: 1150,
+        minScaleX: 0.88,
+        maxScaleX: 1.08,
+        minScaleY: 0.94,
+        maxScaleY: 1.18,
+        maxRotation: 5,
+        maxMovementX: 1.1,
+        maxMovementY: 2.2,
+        minOpacity: 0.84,
+        maxOpacity: 1
+    });
+
+    /*
+     * Chama interna: movimento mais rápido
+     */
+    animateFlame(flameInner, {
+        minDuration: 380,
+        maxDuration: 750,
+        minScaleX: 0.90,
+        maxScaleX: 1.10,
+        minScaleY: 0.90,
+        maxScaleY: 1.15,
+        maxRotation: 7,
+        maxMovementX: 0.9,
+        maxMovementY: 1.7,
+        minOpacity: 0.76,
+        maxOpacity: 1
+    });
+
+    /*
+     * Núcleo da chama: movimento curto e intenso
+     */
+    animateFlame(flameCore, {
+        minDuration: 280,
+        maxDuration: 580,
+        minScaleX: 0.92,
+        maxScaleX: 1.08,
+        minScaleY: 0.88,
+        maxScaleY: 1.12,
+        maxRotation: 4,
+        maxMovementX: 0.5,
+        maxMovementY: 1.2,
+        minOpacity: 0.72,
+        maxOpacity: 1
+    });
+
+    /*
+     * Pulsação do brilho
+     */
+    function animateGlow(element, settings = {}) {
+        if (!element || prefersReducedMotion) {
+            return;
+        }
+
+        const {
+            minDuration = 700,
+            maxDuration = 1400,
+            minOpacity = 0.25,
+            maxOpacity = 0.65,
+            minScale = 0.88,
+            maxScale = 1.12
+        } = settings;
+
+        const duration = random(minDuration, maxDuration);
+
+        const animation = element.animate(
+            [
+                {
+                    opacity: random(minOpacity, maxOpacity),
+                    transform: `scale(${random(minScale, 1)})`
+                },
+                {
+                    opacity: random(minOpacity, maxOpacity),
+                    transform: `scale(${random(1, maxScale)})`
+                },
+                {
+                    opacity: random(minOpacity, maxOpacity),
+                    transform: `scale(${random(minScale, maxScale)})`
+                }
+            ],
+            {
+                duration,
+                easing: 'ease-in-out',
+                fill: 'forwards'
+            }
+        );
+
+        animation.addEventListener(
+            'finish',
+            () => animateGlow(element, settings),
+            { once: true }
+        );
+    }
+
+    animateGlow(flameGlow, {
+        minDuration: 650,
+        maxDuration: 1200,
+        minOpacity: 0.24,
+        maxOpacity: 0.62,
+        minScale: 0.86,
+        maxScale: 1.12
+    });
+
+    animateGlow(lanternAura, {
+        minDuration: 1100,
+        maxDuration: 2200,
+        minOpacity: 0.40,
+        maxOpacity: 0.85,
+        minScale: 0.94,
+        maxScale: 1.06
+    });
+
+    /*
+     * Compatibilidade com o círculo antigo:
+     * <circle id="lantern-light">
+     */
+    if (lanternLight && !prefersReducedMotion) {
+        function flickerLanternLight() {
+            const duration = random(500, 1300);
+
+            const animation = lanternLight.animate(
+                [
+                    {
+                        opacity: random(0.55, 0.78),
+                        transform: `scale(${random(0.92, 0.98)})`,
+                        filter: `brightness(${random(0.95, 1.1)})`
+                    },
+                    {
+                        opacity: random(0.82, 1),
+                        transform: `scale(${random(1.01, 1.10)})`,
+                        filter: `brightness(${random(1.08, 1.35)})`
+                    },
+                    {
+                        opacity: random(0.60, 0.90),
+                        transform: `scale(${random(0.95, 1.04)})`,
+                        filter: `brightness(${random(1, 1.22)})`
+                    }
+                ],
+                {
+                    duration,
+                    easing: 'ease-in-out',
+                    fill: 'forwards'
+                }
+            );
+
+            animation.addEventListener(
+                'finish',
+                flickerLanternLight,
+                { once: true }
+            );
+        }
+
+        flickerLanternLight();
+    }
+
+    /*
+     * Easter egg: três cliques
+     */
+    if (btn) {
+        let clickCount = 0;
+
+        btn.addEventListener('click', () => {
+            clickCount++;
+
+            if (clickCount < 3) {
+                console.log(
+                    `São Longuinho anotou o pulinho número ${clickCount}...`
+                );
+            } else if (clickCount === 3) {
+                console.log(
+                    'Três pulinhos registrados. São Longuinho ajudará a encontrar o caminho!'
+                );
+            }
+        });
+    }
+});
+</script>
+
+{% endblock %}

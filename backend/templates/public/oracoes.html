@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Orações - Missa em Teresina{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/oracoes.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="liturgia-page">
+    <!-- SECTION HERO -->
+    <section class="lp-hero">
+        <div class="lp-container">
+            <div class="lp-hero-content">
+                <span class="lp-tagline">Devocionário</span>
+                <h1 class="lp-hero-title">Orações</h1>
+            </div>
+        </div>
+    </section>
+
+    <div class="lp-container lp-main-grid">
+        <!-- COLUNA DE TEXTOS (ORAÇÕES) -->
+        <article class="lp-content-column">
+            <div class="lp-list-wrapper">
+                {% for oracao in oracoes %}
+                <section class="lp-reading-section lp-prayer-card">
+                    <span class="lp-section-label">{{ oracao.categoria }}</span>
+                    <h2 class="lp-reading-title">{{ oracao.titulo }}</h2>
+                    <p class="lp-reading-excerpt">{{ oracao.texto|truncatewords:20|striptags }}</p>
+                    
+                    <a href="{% url 'detalhar_oracao' oracao.slug %}" class="lp-btn-rezar">
+                        Rezar Agora <i class="fas fa-chevron-right"></i>
+                    </a>
+                </section>
+                {% empty %}
+                <div class="lp-empty-state">
+                    <p>Nenhuma oração encontrada nesta categoria.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- PAGINAÇÃO (Dentro da coluna de conteúdo para melhor alinhamento) -->
+            {% if page_obj.has_other_pages %}
+            <nav class="lp-pagination" aria-label="Navegação de páginas">
+                <div class="lp-pagination__controls">
+                    {% if page_obj.has_previous %}
+                        <a href="?page=1{% if categoria_atual %}&categoria={{ categoria_atual }}{% endif %}" class="lp-page-link" title="Primeira Página"><i class="fas fa-angle-double-left"></i></a>
+                        <a href="?page={{ page_obj.previous_page_number }}{% if categoria_atual %}&categoria={{ categoria_atual }}{% endif %}" class="lp-page-link">Anterior</a>
+                    {% endif %}
+
+                    <span class="lp-page-current">
+                        {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}{% if categoria_atual %}&categoria={{ categoria_atual }}{% endif %}" class="lp-page-link">Próxima</a>
+                        <a href="?page={{ page_obj.paginator.num_pages }}{% if categoria_atual %}&categoria={{ categoria_atual }}{% endif %}" class="lp-page-link" title="Última Página"><i class="fas fa-angle-double-right"></i></a>
+                    {% endif %}
+                </div>
+            </nav>
+            {% endif %}
+
+
+            
+
+
+        </article>
+
+        <!-- BARRA LATERAL (FILTROS) -->
+        <aside class="lp-sidebar">
+            <div class="lp-sticky-sidebar">
+                <section class="lp-sidebar-box">
+                    <h3 class="lp-sidebar-title">Categorias</h3>
+                    <form method="get" class="lp-sidebar-form">
+                        <div class="lp-form-group">
+                            <label for="categoria-select">Selecione para filtrar:</label>
+                            <select name="categoria" id="categoria-select" onchange="this.form.submit()">
+                                <option value="">Todas as categorias</option>
+                                {% for categoria in categorias %}
+                                    <option value="{{ categoria }}" {% if categoria == categoria_atual %}selected{% endif %}>
+                                        {{ categoria }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <noscript>
+                            <button type="submit" class="lp-btn-filter">Filtrar</button>
+                        </noscript>
+                    </form>
+                </section>
+            </div>
+        </aside>
+    </div>
+</main>
+{% endblock %}

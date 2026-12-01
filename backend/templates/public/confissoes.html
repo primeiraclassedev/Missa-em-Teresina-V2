@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static l10n %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/igrejas.css' %}">
+    <link rel="stylesheet" href="{% static 'css/confissoes.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+{% endblock %}
+
+{% block content %}
+
+<section class="church-hero">
+    <div class="container">
+        <div class="church-hero-content">
+            <span class="church-category">Confissões</span>
+            <h1 class="church-name">Igrejas com horários de confissão</h1>
+
+            <div class="church-location-brief">
+                <p>Encontre igrejas próximas com horários de confissão cadastrados.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container">
+
+        <form method="get" class="search-form mb-4">
+            <input
+                type="text"
+                name="q"
+                value="{{ busca }}"
+                placeholder="Buscar por igreja, bairro, cidade ou endereço"
+                class="form-control"
+            >
+
+            {% if latitude_usuario %}
+                <input type="hidden" name="lat" value="{{ latitude_usuario }}">
+            {% endif %}
+
+            {% if longitude_usuario %}
+                <input type="hidden" name="lon" value="{{ longitude_usuario }}">
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary">
+                Buscar
+            </button>
+        </form>
+
+        {% if localizacao_disponivel %}
+            <p class="text-muted mb-4">
+                Exibindo igrejas com confissão por ordem de proximidade.
+            </p>
+        {% else %}
+            <p class="text-muted mb-4">
+                Permita o uso da localização para ordenar as igrejas mais próximas.
+            </p>
+        {% endif %}
+
+        {% if page_obj.object_list %}
+
+            <div class="church-list-grid">
+
+                {% for igreja in page_obj %}
+                    <div class="church-app-card">
+
+                        <div class="card-image-wrapper">
+                            <a href="{{ igreja.get_absolute_url }}" aria-label="Ver detalhes de {{ igreja.nome }}">
+
+                                {% if igreja.imagem %}
+                                    <img
+                                        src="{{ igreja.imagem.url }}"
+                                        alt="{{ igreja.nome }}"
+                                        class="card-image"
+                                    >
+                                {% else %}
+                                    <div class="card-image-placeholder">
+                                        <svg width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="#4D7FB8" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 3V7" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M10.5 5H13.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M6 10L12 5L18 10" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M7 10V20" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M17 10V20" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M9.5 20V16.5C9.5 15.7 10.2 15 11 15H13C13.8 15 14.5 15.7 14.5 16.5V20" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M5 20H19" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </div>
+                                {% endif %}
+
+                            </a>
+                        </div>
+
+                        <div class="card-body">
+
+                            <span class="card-neighborhood">
+                                {% if igreja.bairro %}
+                                    {{ igreja.bairro }}
+                                {% else %}
+                                    Bairro não informado
+                                {% endif %}
+                            </span>
+
+                            <h3 class="card-title">
+                                <a href="{{ igreja.get_absolute_url }}">
+                                    {{ igreja.nome }}
+                                </a>
+                            </h3>
+
+                            <p class="text-muted mb-2">
+                                {{ igreja.endereco }}
+                                {% if igreja.cidade %}
+                                    - {{ igreja.cidade }}
+                                {% endif %}
+                            </p>
+
+                            {% if igreja.distancia_km %}
+                                <p class="small text-muted mb-3">
+                                    Aproximadamente {{ igreja.distancia_km|floatformat:2 }} km de você
+                                </p>
+                            {% endif %}
+
+                            <div class="confession-times">
+                                <strong>Horários de confissão:</strong>
+
+                                {% for confissao in igreja.confissoes %}
+                                    <div class="schedule-row mt-2">
+                                        <span>
+                                            {{ confissao.descricao_recorrencia_calculada }}
+
+                                            {% if confissao.exige_agendamento %}
+                                                <br>
+                                                <small>Exige agendamento</small>
+                                            {% endif %}
+                                        </span>
+
+                                        <strong>
+                                            {{ confissao.horario_formatado }}
+                                        </strong>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+                        <div class="card-footer">
+                            <a href="{{ igreja.get_absolute_url }}" class="btn btn-outline-primary full-width">
+                                Ver detalhes
+                            </a>
+
+                            {% if igreja.maps %}
+                                <a
+                                    href="{{ igreja.maps }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="btn btn-gold full-width mt-2"
+                                >
+                                    Como chegar
+                                </a>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+
+  {% if page_obj.has_other_pages %}
+        <section class="pagination-section">
+            <div class="container">
+                <nav class="pagination-nav" aria-label="Navegação da paginação">
+
+                    {% if page_obj.has_previous %}
+                        <a 
+                            href="?page={{ page_obj.previous_page_number }}{% if busca %}&q={{ busca|urlencode }}{% endif %}{% if localizacao_disponivel %}&lat={{ latitude_usuario|unlocalize }}&lon={{ longitude_usuario|unlocalize }}{% endif %}" 
+                            class="page-btn arrow-btn" 
+                            aria-label="Página anterior"
+                        >
+                            ← Anterior
+                        </a>
+                    {% else %}
+                        <span class="page-btn arrow-btn disabled">
+                            ← Anterior
+                        </span>
+                    {% endif %}
+
+                    <div class="page-numbers">
+                        <span class="page-current">
+                            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+                        </span>
+                    </div>
+
+                    {% if page_obj.has_next %}
+                        <a 
+                            href="?page={{ page_obj.next_page_number }}{% if busca %}&q={{ busca|urlencode }}{% endif %}{% if localizacao_disponivel %}&lat={{ latitude_usuario|unlocalize }}&lon={{ longitude_usuario|unlocalize }}{% endif %}" 
+                            class="page-btn arrow-btn" 
+                            aria-label="Próxima página"
+                        >
+                            Próxima →
+                        </a>
+                    {% else %}
+                        <span class="page-btn arrow-btn disabled">
+                            Próxima →
+                        </span>
+                    {% endif %}
+
+                </nav>
+            </div>
+        </section>
+    {% endif %}
+
+        {% else %}
+
+            <div class="schedule-empty">
+                <p>
+                    Nenhuma igreja com horário de confissão foi encontrada.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(window.location.search);
+        const status = document.getElementById("location-status");
+
+        const jaTemLatitude = params.has("lat");
+        const jaTemLongitude = params.has("lon");
+
+        if (jaTemLatitude && jaTemLongitude) {
+            return;
+        }
+
+        if (!navigator.geolocation) {
+            if (status) {
+                status.textContent = "Seu navegador não permite capturar localização. As igrejas serão exibidas em ordem alfabética.";
+            }
+
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+                params.set("lat", position.coords.latitude);
+                params.set("lon", position.coords.longitude);
+                params.delete("page");
+
+                window.location.search = params.toString();
+            },
+            function () {
+                if (status) {
+                    status.textContent = "Não foi possível acessar sua localização. As igrejas serão exibidas em ordem alfabética.";
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 60000
+            }
+        );
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/quem_somos.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="qs-page">
+    <!-- SEÇÃO HERO -->
+    <section class="qs-hero">
+        <div class="qs-container">
+            <div class="qs-hero__content">
+                <!-- <span class="qs-tagline">Conectando Fé e Tecnologia</span> -->
+                <h1 class="qs-hero__title">Sobre o Missa em Teresina</h1>
+                <p class="qs-hero__subtitle">Nossa missão é facilitar o encontro entre o fiel e a Sagrada Eucaristia através da informação acessível.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PROPÓSITO -->
+    <section class="qs-section qs-padding">
+        <div class="qs-container">
+            <div class="qs-grid-split">
+                <div class="qs-content-block">
+                    <span class="qs-label">Nossa Essência</span>
+                    <h2 class="qs-title">Da fé popular do povo teresinense</h2>
+                    <p class="qs-text">Teresina traz em seu solo a quentura do sol e no peito do seu povo uma devoção inabalável. Entre os rios que cortam a cidade, sobra um vento de prece que faz da nossa capital o coração mais católico do país. Segundo os dados do Censo 2022 do IBGE, 70,18% da população de dez anos ou mais de idade professa a religião católica apostólica romana — a maior proporção entre todas as capitais do Brasil, testemunho vivo de uma fé que atravessa gerações.</p>
+                    
+                    <div class="qs-quote">
+                        <p class="qs-quote__text">"Do nascer ao pôr do sol, um sacrifício perfeito."</p>
+                    </div>
+
+                    <p class="qs-text">A dimensão dessa presença pode ser percebida na própria estrutura da Igreja em Teresina.</p>
+                    <p class="qs-text">A Arquidiocese de Teresina está presente por meio de 78 paróquias, 11 áreas pastorais, 12 diaconias territoriais, 2 diaconias setoriais, 3 capelanias e 6 capelas. Ao redor delas, uma imensa rede de 1.277 comunidades mantém viva a presença da Igreja nos mais diversos lugares da cidade e de seu território pastoral. Essa presença é organizada em 13 foranias, além de contar com uma paróquia militar e uma capelania militar.</p>
+                    <p class="qs-text">São muitos lugares. Muitos altares. Muitos caminhos. Mas uma só Igreja.</p>
+                    <p class="qs-text">São mais de 200 clérigos, entre diáconos, presbíteros e bispos, que servem ao povo de Deus nas comunidades, paróquias, capelanias e demais espaços de missão.</p>
+                    <p class="qs-text">Também fazem parte dessa riqueza 48 institutos de vida consagrada e associações de fiéis. São 17 institutos de vida consagrada femininos, 8 masculinos, 4 institutos seculares, 8 novas comunidades com estatuto canônico e outras 9 novas comunidades em formação, ainda sem estatuto canônico.</p>
+                    <p class="qs-text">Cada vocação possui seu próprio caminho. Cada comunidade, seu próprio rosto. Cada missão, sua própria história. E todas elas ajudam a formar o grande mosaico da fé católica em Teresina.</p>
+                </div>
+
+                <div class="qs-visual-block">
+                    <div class="qs-symbol-card">
+                        <div class="qs-symbol-card__icon">✨</div>
+                        <p class="qs-symbol-card__text">Nascemos para conectar o coração do fiel ao altar mais próximo, utilizando a tecnologia para transformar a busca pela Eucaristia em um encontro simples com a fé.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO QUEM SOMOS (INSTITUCIONAL) -->
+    <section class="qs-section qs-section--alt qs-padding">
+        <div class="qs-container">
+            <div class="qs-grid-split qs-grid-split--reverse">
+                <div class="qs-image-block">
+                    <div class="qs-placeholder-img">
+                        <img src="{% static 'img/sao_carlos_acutis.png' %}" alt="Logo Missa em Teresina" class="img_carlo_acutis">
+                    </div>
+                </div>
+                <div class="qs-content-block">
+                    <h2 class="qs-title">Uma iniciativa Independente</h2>
+                    <p class="qs-text">Em meio a uma Igreja tão viva, surgiu uma pergunta simples: Como encontrar uma Missa? Onde celebrar hoje? Qual igreja fica mais próxima? Que horas começa a celebração? Onde estão as comunidades, capelas e paróquias de Teresina? Foi dessa necessidade cotidiana que nasceu o <strong>Missa em Teresina</strong>.</p>
+                    <p class="qs-text">O projeto foi idealizado e desenvolvido por Oliver César Vieira Mesquita, Isaque Abraão de Sousa Santos e Johny William Pereira de Sousa. Inspirados por São Carlo Acutis, o objetivo do site é de facilitar o acesso dos fiéis ao sacramento da Eucaristia e à comunhão com a Igreja, ajudando cada teresinense a encontrar o altar mais próximo.</p>
+                    <p class="qs-text">Não somos um órgão oficial da Arquidiocese de Teresina. Trabalhamos de forma independente, com respeito à Igreja e às suas comunidades, buscando sempre a maior fidelidade possível às informações fornecidas pelas secretarias paroquiais e responsáveis por cada local.</p>
+                    <p class="qs-text">Porque sabemos que um horário correto pode parecer apenas uma pequena informação. Mas, para alguém que procura uma Missa, ele pode significar muito. Pode ser o encontro que estava sendo procurado. Pode ser a oração de uma família. Pode ser o início de um retorno. Pode ser simplesmente o momento em que alguém entra em uma igreja, se coloca diante do altar e encontra Deus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DIFERENCIAIS -->
+    <section class="qs-section qs-padding">
+        <div class="qs-container">
+            <div class="qs-header-center">
+                <h2 class="qs-title">Por que usar o portal?</h2>
+            </div>
+            <div class="qs-features-grid">
+                <div class="qs-feature-card">
+                    <div class="qs-feature-card__icon">📍</div>
+                    <h3 class="qs-feature-card__title">Proximidade</h3>
+                    <p class="qs-feature-card__text">Utilizamos geolocalização para mostrar as igrejas que estão ao seu redor agora.</p>
+                </div>
+                <div class="qs-feature-card">
+                    <div class="qs-feature-card__icon">🕒</div>
+                    <h3 class="qs-feature-card__title">Atualização</h3>
+                    <p class="qs-feature-card__text">Busca constante pela veracidade dos horários de missas e confissões.</p>
+                </div>
+                <div class="qs-feature-card">
+                    <div class="qs-feature-card__icon">💎</div>
+                    <h3 class="qs-feature-card__title">100% Gratuito</h3>
+                    <p class="qs-feature-card__text">Acesso livre para todos os fiéis, sem anúncios intrusivos ou taxas.</p>
+                </div>
+                <div class="qs-feature-card">
+                    <div class="qs-feature-card__icon">📱</div>
+                    <h3 class="qs-feature-card__title">Fácil de usar</h3>
+                    <p class="qs-feature-card__text">Interface intuitiva pensada para todas as idades e dispositivos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CTA -->
+    <section class="qs-cta-section">
+        <div class="qs-container">
+            <div class="qs-cta-box">
+                <h2 class="qs-cta-box__title">Pronto para celebrar sua fé?</h2>
+                <a href="{% url 'celebracoes' %}" class="qs-btn-gold">Encontrar Missas agora</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block js %}
+{% endblock %}

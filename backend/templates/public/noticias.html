@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static l10n %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/igrejas.css' %}">
+    <link rel="stylesheet" href="{% static 'css/noticias.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+{% endblock %}
+
+{% block content %}
+<div class="church-list-page">
+
+    <!-- SEO 1: HEADER E BUSCA -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-header">
+                <h1>Notícias da Arquidiocese</h1>
+                <p>As últimas notícias da Igreja Católica em Teresina; Confira as últimas publicações produzidas pela Pascom da Arquidiocese.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="church-grid-section section-padding">
+        <div class="container">
+
+            {% if erro %}
+                <p class="error-message">{{ erro }}</p>
+            {% endif %}
+
+            <!-- GRID DE NOTÍCIAS -->
+            <div class="church-app-grid">
+                {% for noticia in noticias %}
+                    <div class="church-app-card">
+                        <div class="card-image-wrapper">
+                            <a href="{% url 'detalhe_noticia' noticia.id %}" aria-label="Ver detalhes de {{ noticia.titulo }}">
+                                {% if noticia.imagem %}
+                                    <img src="{{ noticia.imagem }}" alt="{{ noticia.titulo|striptags }}" class="card-image">
+                                {% else %}
+                                    <img src="{% static 'img/logo/logo_1200x630.png' %}" alt="{{ noticia.titulo|striptags }}" class="card-image">
+                                {% endif %}
+                            </a>
+                        </div>
+
+                        <div class="card-body">
+                            <span class="card-neighborhood">
+                                {% if noticia.data %}
+                                    <i class="far fa-calendar-alt"></i> {{ noticia.data|date:"d/m/Y H:i" }}
+                                {% endif %}                                    
+                            </span>
+
+                            <h3 class="card-title">
+                                <a href="{% url 'detalhe_noticia' noticia.id %}">
+                                    {{ noticia.titulo|safe }}
+                                </a>
+                            </h3>
+                        </div>
+
+                        <div class="card-footer">
+                            <a href="{% url 'detalhe_noticia' noticia.id %}" class="btn btn-outline-primary full-width">
+                                Ler notícia
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- NOVO BOTÃO DE CHAMADA PARA AÇÃO (CTA) -->
+            <div class="more-news-action">
+                <a href="https://arquidiocesedeteresina.org.br/category/noticias/" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="btn-archive">
+                    Ver mais notícias no site da Arquidiocese
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+</div>
+{% endblock %}

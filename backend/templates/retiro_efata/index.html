@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retiro Adora Jovem EFATÁ - Abre-te</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Ícones -->
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'img/img/style.css' %}">
+
+    
+    <meta name="keywords" content="Retiro Efatá, Adora Jovem, Paróquia Santíssima Trindade, Retiro Católico Teresina, Retiro Espiritual Jovens, Comunidade O Carisma, Encontro Católico Piauí">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Missa em Teresina">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="{% static 'img/img/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/img/favicon.png' %}" />
+
+    <!-- Open Graph / Facebook / Instagram (Para quando o link for compartilhado) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Retiro Adora Jovem EFATÁ - Abre-te">  
+    <meta property="og:url" content="https://www.missaemteresina.com.br/retiro-efata"> <!-- Substitua pela URL final do seu site -->
+    <meta property="og:title" content="Retiro Adora Jovem EFATÁ - Abre-te">
+    <meta property="og:description" content="Participe do Retiro Adora Jovem - EFATÁ e abra seu coração para a transformação espiritual. Uma experiência única!">
+    <meta property="og:image" content="https://missaemteresina.com.br/static/img/img/thumb_efata.png"> <!-- Imagem que aparece no card -->
+
+    <!-- X / Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.missaemteresina.com.br/retiro-efata"> <!-- Substitua pela URL final do seu site -->
+    <meta property="twitter:title" content="Retiro Adora Jovem - EFATÁ">
+    <meta property="twitter:description" content="Participe do Retiro Adora Jovem - EFATÁ e abra seu coração para a transformação espiritual. Uma experiência única de fé e renovação.">
+    <meta property="twitter:image" content="https://missaemteresina.com.br/static/img/img/thumb_efata.png">   
+
+</head>
+<body>
+
+    <div class="glow-overlay"></div>
+
+    <header>
+        <div class="paroquia-info">Paróquia Santíssima Trindade • Adora Jovem</div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <span class="hero-subtitle-top">Retiro</span>
+            <span class="hero-subtitle-top">ADORA JOVEM</span>
+            <h1 class="hero-title">EFATÁ</h1>
+            <div class="hero-script">Abre-te</div>
+            <p class="hero-verse">"Ele faz os surdos ouvirem e os mudos falarem." <br><small>(Marcos 7, 37)</small></p>
+            <a href="#inscricao" class="btn-main">Garanta já a sua vaga!</a>
+        </section>
+
+        <!-- SOBRE -->
+        <section id="sobre" class="fade-in">
+            <h2 class="section-title">A Essência</h2>
+            <div class="about-content">
+                <p>Há momentos em que Deus nos convida a sair da rotina, silenciar o coração e permitir que Ele transforme a nossa vida.</p>
+                <p>O <strong>Retiro Efatá</strong> é um convite para que todas as barreiras que te impedem de ouvir a voz de Deus caiam por terra. Não importa onde você esteja em sua caminhada de fé: o único requisito é abrir o coração.</p>
+            </div>
+        </section>
+
+        <!-- INFO GRID -->
+        <section id="info" class="fade-in">
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <h3>Data</h3>
+                    <p>14, 15 e 16 de Agosto<br>Início Sexta à Noite</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>Local</h3>
+                    <p>Casa de Retiro<br>Comunidade O Carisma</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                    <h3>Investimento</h3>
+                    <p>R$ 100,00<br><small>(Inscrição confirmada após o pagamento)</small></p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-user-check"></i>
+                    <h3>Público</h3>
+                    <p>Idade Mínima: 18 anos<br>Vagas Limitadas!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGAMENTO -->
+        <section id="pagamento" class="fade-in">
+            <h2 class="section-title">Inscrição e Pagamento</h2>
+            <div class="payment-box">
+                <p style="text-align: center; margin-bottom: 20px;">Realize o pagamento via PIX ou Depósito para garantir sua vaga:</p>
+                
+                <div class="pix-container">
+                    <span class="pix-key" id="pixKey">06.516.967/0010-06</span>
+                    <button class="btn-copy" onclick="copyPix()">
+                        <i class="fa-regular fa-copy"></i> Copiar Chave PIX
+                    </button>
+                </div>
+
+                <div class="bank-details">
+                    <div>
+                        <strong>Banco do Brasil</strong><br>
+                        Agência: 3506-8<br>
+                        C/C: 73462-4
+                    </div>
+                    <div>
+                        <strong>Beneficiário</strong><br>
+                        Paróquia Santíssima Trindade
+                    </div>
+                    <div>
+                        <strong>Cartões</strong><br>
+                        Consultar taxa da maquininha
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA FINAL -->
+        <section id="inscricao" class="cta-final fade-in">
+            <h2 class="section-title">Venha Viver o Extraordinário</h2>
+            <p>Deus tem algo novo reservado para você. Não deixe para a última hora.</p>
+            <br>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeNEUwn5I311NAyDCvM1LBwqymcbOSgWmvvUt2X5kGWPRhHiA/viewform" target="_blank" class="btn-main" style="padding: 20px 60px; font-size: 1.2rem;">
+                Fazer Inscrição Agora
+            </a>
+            
+            <a href="https://wa.me/5586981115749?text=Ol%C3%A1%2C%20eu%20vim%20pelo%20site%20Missa%20em%20Teresina" class="whatsapp-link" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+                    Dúvidas? Fale com Matusalém: (86) 9 8111-5749
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 20px;">
+            <i class="fa-solid fa-cross" style="color: var(--primary-gold); font-size: 1.5rem;"></i>
+            <i class="fa-solid fa-dove" style="color: var(--primary-gold); font-size: 1.5rem;"></i>
+        </div>
+        <p>&copy; 2026 Paróquia Santíssima Trindade. Todos os direitos reservados.</p>
+        <p style="font-size: 0.7rem; margin-top: 10px; color: #555;">Desenvolvido para Adora Jovem</p>
+    </footer>
+
+    <script>
+        // Função para copiar PIX
+        function copyPix() {
+            const pixKey = document.getElementById('pixKey').innerText;
+            navigator.clipboard.writeText(pixKey).then(() => {
+                const btn = document.querySelector('.btn-copy');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+                btn.style.background = '#25d366';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#D4AF37';
+                }, 2000);
+            });
+        }
+
+        // Animação de Scroll (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Suavizar clique em links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

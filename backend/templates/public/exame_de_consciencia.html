@@ -1,0 +1,407 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+
+<link rel="stylesheet" href="{% static 'css/exame.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="{% static 'css/share-buttons.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+
+
+<main class="qs-page" style="margin-bottom: 30px;">
+
+    <section class="qs-hero">
+        <div class="qs-container">
+            <div class="qs-hero__content">
+                <span class="qs-tagline">Preparando para confissão</span>
+                <h1 class="qs-hero__title">Exame de Consciência</h1>
+                <p class="qs-hero__subtitle">Antes de se confessar com o sacerdote faça uma experiência de
+                    autoconhecimento e reconheças suas falhas. Seus dados não são enviados ao servidor. Tudo o que você
+                    marcar será apagado ao fechar ou limpar a página.</p>
+
+            </div>
+        </div>
+
+                        <div class="share-buttons">
+                    <span class="share-label"></span>
+
+                    <a href="#" class="share-btn whatsapp" id="share-whatsapp" title="Compartilhar no WhatsApp"
+                        aria-label="Compartilhar no WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" class="share-btn facebook" id="share-facebook" title="Compartilhar no Facebook"
+                        aria-label="Compartilhar no Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="share-btn twitter" id="share-twitter" title="Compartilhar no Twitter"
+                        aria-label="Compartilhar no Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" class="share-btn telegram" id="share-telegram" title="Compartilhar no Telegram"
+                        aria-label="Compartilhar no Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <button class="share-btn copy" id="share-copy" title="Copiar link" aria-label="Copiar link">
+                        <i class="fa-solid fa-link"></i>
+                    </button>
+                </div>
+    </section>
+
+
+    <!-- SEÇÃO: ÚLTIMA CONFISSÃO -->
+    <div class="accordion active">
+        <button class="accordion-header">Sobre a última confissão</button>
+        <div class="accordion-content">
+            <div class="form-group">
+                <label class="select-label" for="last-time">Quando ocorreu a sua última confissão?</label>
+                <select id="last-time" onchange="updateScript()">
+                    <option value="há menos de 1 mês">Menos de 1 mês</option>
+                    <option value="há alguns meses">Há alguns meses</option>
+                    <option value="há mais de 1 ano">Mais de 1 ano</option>
+                    <option value="há muitos anos">Muitos anos</option>
+                </select>
+            </div>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Escondi pecados mortais por vergonha em confissões anteriores.">
+                <span class="checkbox-text">Escondi algum pecado mortal por vergonha?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 1º MANDAMENTO -->
+    <div class="accordion">
+        <button class="accordion-header">1º Mandamento: Amar a Deus</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Pus em dúvida verdades da fé e critiquei ensinamentos da Igreja.">
+                <span class="checkbox-text">Tenho posto em dúvida alguma verdade de fé? Critiquei algum ensinamento da
+                    Igreja?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Deixei de rezar diariamente e me distraí voluntariamente nas orações.">
+                <span class="checkbox-text">Rezo diariamente? Distraio-me voluntariamente nas orações?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Deixei-me levar pelo desânimo e me revoltei contra Deus.">
+                <span class="checkbox-text">Deixei-me levar pelo desânimo? Revoltei-me contra Deus?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Frequentei cultos contrários à fé católica, pratiquei superstições ou consultei videntes/cartomantes/benzedores.">
+                <span class="checkbox-text">Frequentei lugares contrários à fé católica? Fiz coisas supersticiosas ou
+                    consultei videntes?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Fui orgulhoso, vaidoso, teimoso, arrogante ou invejoso.">
+                <span class="checkbox-text">Tenho sido orgulhoso, vaidoso, teimoso ou invejoso?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Fui avarento, apegando-me excessivamente ao dinheiro e a bens materiais.">
+                <span class="checkbox-text">Sou avarento? Passo o dia pensando apenas em dinheiro?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 2º MANDAMENTO -->
+    <div class="accordion">
+        <button class="accordion-header">2º Mandamento: Santo Nome de Deus</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Pronunciei sem o devido respeito o Santo Nome de Deus ou dos Santos.">
+                <span class="checkbox-text">Tenho pronunciado sem respeito o nome de Deus ou dos Santos?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Falei sem respeito ou ridicularizei coisas sagradas, a Igreja, sacerdotes e religiosos.">
+                <span class="checkbox-text">Falei sem respeito ou ridicularizei a Igreja e sacerdotes?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check" data-statement="Jurei em vão ou jurei falso.">
+                <span class="checkbox-text">Tenho jurado à toa ou jurado falso?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check" data-statement="Deixei de cumprir promessas feitas a Deus.">
+                <span class="checkbox-text">Deixei de cumprir alguma promessa que fiz?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 3º MANDAMENTO -->
+    <div class="accordion">
+        <button class="accordion-header">3º Mandamento: Domingos e Festas</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Faltei à Santa Missa aos domingos ou dias de guarda (ou cheguei atrasado por culpa própria).">
+                <span class="checkbox-text">Faltei à Missa no domingo? Cheguei atrasado por culpa própria?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Cometi sacrilégio ao comungar consciente de estar em pecado mortal.">
+                <span class="checkbox-text">Comunguei consciente de um pecado mortal não confessado?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Não guardei o descanso dominical ou obriguei outros a trabalhar sem necessidade.">
+                <span class="checkbox-text">Trabalhei ou obriguei outros a trabalhar no domingo sem necessidade?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Não guardei o jejum ou a abstinência de carne nos dias prescritos pela Igreja.">
+                <span class="checkbox-text">Deixei de jejuar ou de fazer abstinência de carne nas sextas-feiras?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 4º MANDAMENTO -->
+    <div class="accordion">
+        <button class="accordion-header">4º Mandamento: Honrar Pai e Mãe</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Faltei à obediência ou ao respeito devido aos meus pais e superiores.">
+                <span class="checkbox-text">Faltei à obediência ou respeito aos pais?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Tratei mal meu cônjuge com palavras, ações ou acessos de ira.">
+                <span class="checkbox-text">Zanguei-me ou tratei mal minha esposa/marido?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Dei mau exemplo aos meus filhos ou omiti a correta formação religiosa e moral deles.">
+                <span class="checkbox-text">Dei mau exemplo ou descuidei da formação religiosa dos filhos?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 5º MANDAMENTO -->
+    <div class="accordion">
+        <button class="accordion-header">5º Mandamento: Não Matar</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Alimentei ódio, rancor ou inimizade contra o próximo.">
+                <span class="checkbox-text">Tive inimizade, ódio ou rancor contra alguém?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check" data-statement="Recusei-me a perdoar as ofensas recebidas.">
+                <span class="checkbox-text">Deixei de perdoar as ofensas que recebi?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Participei, aconselhei ou apoiei a prática do aborto ou eutanásia.">
+                <span class="checkbox-text">Aconselhei ou facilitei um aborto ou eutanásia?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Prejudiquei a saúde com embriaguez, excesso de comida ou uso de drogas.">
+                <span class="checkbox-text">Embriaguei-me, usei drogas ou comi em excesso?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 6º e 9º MANDAMENTOS -->
+    <div class="accordion">
+        <button class="accordion-header">6º e 9º: Castidade e Pureza</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Assisti ou busquei conteúdos indecentes/pornográficos na internet ou celular.">
+                <span class="checkbox-text">Vi coisas indecentes? (Internet, celular, filmes...)</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check" data-statement="Consenti em pensamentos ou desejos impuros.">
+                <span class="checkbox-text">Pensei ou desejei coisas impuras voluntariamente?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Pratiquei atos impuros comigo mesmo (masturbação) ou com outros.">
+                <span class="checkbox-text">Pratiquei ações impuras sozinho ou acompanhado?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Faltei à castidade no namoro ou cometi infidelidade conjugal (adultério).">
+                <span class="checkbox-text">Tive liberdades no namoro ou fui infiel no casamento?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 7º e 10º MANDAMENTOS -->
+    <div class="accordion">
+        <button class="accordion-header">7º e 10º: Não Roubar / Cobiçar</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Cometi furto de objetos ou valores em dinheiro (ou fui cúmplice).">
+                <span class="checkbox-text">Roubei algum objeto ou quantia de dinheiro?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Fui preguiçoso no trabalho ou desperdicei o tempo pelo qual sou pago.">
+                <span class="checkbox-text">Desperdicei tempo no trabalho ou trabalhei mal?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- 8º MANDAMENTO -->
+    <div class="accordion">
+        <button class="accordion-header">8º Mandamento: Não Mentir</button>
+        <div class="accordion-content">
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check" data-statement="Disse mentiras ou tenho o hábito de mentir.">
+                <span class="checkbox-text">Menti ou tenho o hábito de mentir?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check"
+                    data-statement="Difamei ou caluniei o próximo, espalhando boatos ou aumentando seus defeitos.">
+                <span class="checkbox-text">Difamei ou caluniei alguém revelando seus defeitos?</span>
+            </label>
+            <label class="checkbox-item">
+                <input type="checkbox" class="sin-check" data-statement="Semeei discórdia ou intriga entre as pessoas.">
+                <span class="checkbox-text">Semeei discórdias com minhas palavras?</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- ROTEIRO FINAL -->
+    <section class="script-container">
+        <h2 class="script-title">Modo Confessionário</h2>
+        <div id="confession-script">
+            Abençoe-me, Padre, porque pequei.
+            Minha última confissão foi há menos de 1 mês.
+
+            Estes são os pecados de que me lembro. Peço o perdão, a penitência e a absolvição de Deus.
+        </div>
+
+        <div class="action-btns">
+            <button class="btn btn-copy" onclick="copyToClipboard()">
+                Copiar Texto
+            </button>
+            <button class="btn btn-clear" onclick="clearAll()">
+                Limpar Tudo
+            </button>
+        </div>
+    </section>
+
+</main>
+
+
+
+
+
+{% endblock %}
+
+{% block js %}
+
+<script src="{% static 'js/exame.js' %}"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const whatsapp = document.getElementById('share-whatsapp');
+    const facebook = document.getElementById('share-facebook');
+    const twitter = document.getElementById('share-twitter');
+    const telegram = document.getElementById('share-telegram');
+    const copy = document.getElementById('share-copy');
+
+    const currentUrl = window.location.href;
+
+    // WhatsApp e Telegram
+    const shareText = `Prepare-se para confissão fazendo seu exame de consciência: ${currentUrl}`;
+
+    // X (Twitter) - sem a URL no texto
+    const twitterText = 'Prepare-se para confissão fazendo seu exame de consciência.';
+
+    if (whatsapp) {
+        whatsapp.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (facebook) {
+        facebook.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (twitter) {
+        twitter.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(twitterText)}&url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (telegram) {
+        telegram.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (copy) {
+        copy.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await navigator.clipboard.writeText(currentUrl);
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+
+            } catch (error) {
+
+                console.error('Erro ao copiar:', error);
+
+                const input = document.createElement('input');
+                input.value = currentUrl;
+
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                input.remove();
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+            }
+        });
+    }
+
+});
+</script>
+{% endblock %}

@@ -1,0 +1,759 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ seo.title }}</title>
+    <meta name="description" content="{{ seo.description }}">
+    <meta name="author" content="Missa em Teresina Team">
+    <meta name="keywords" content="{{ seo.keywords }}">
+
+
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="google-site-verification" content="G7ojn3x3KGM5CgX3PX8uubYLal8LRVcM2g2kYcOanKE" />
+
+
+    <link rel="manifest" href="{% url 'manifest' %}">
+    <link rel="canonical" href="{{ seo.canonical_url }}">
+    <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Horário de Missa">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="{% static 'img/logo/favicon32x32.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/logo/favicon180x180.png' %}" />
+    <link rel="icon" href="{% static 'img/logo/favicon32x32.png' %}" sizes="32x32" />
+    <link rel="icon" href="{% static 'img/logo/favicon192x192.png' %}" sizes="192x192" />
+
+    <!-- Open Graph (Redes Sociais) -->
+    <meta property="og:type" content="{{ seo.og_type|default:'website' }}">
+    <meta property="og:site_name" content="{{ seo.site_name }}">
+    <meta property="og:title" content="{{ seo.og_title }}">
+    <meta property="og:description" content="{{ seo.og_description }}">
+    <meta property="og:image" content="{{ seo.og_image }}">
+    <meta property="og:url" content="{{ seo.og_url }}">
+    <meta property="og:locale" content="{{ seo.og_locale|default:'pt_BR' }}">
+
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="{{ seo.twitter_card }}">
+    <meta name="twitter:title" content="{{ seo.twitter_title }}">
+    <meta name="twitter:description" content="{{ seo.twitter_description }}">
+    <meta name="twitter:image" content="{{ seo.twitter_image }}">
+    <meta property="twitter:domain" content="https://missaemteresina.com.br/">
+    <meta property="twitter:url" content="{{ seo.og_url }}">
+    <meta name="twitter:site" content="@missaemteresina">
+
+
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contato_home.css' %}">
+    {% block css %} {% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}"
+    data-auto-localizacao="{% block auto_localizacao %}false{% endblock %}">
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <!-- A imagem da logo com suporte a caminhos estáticos do Django -->
+
+                <a href="{% url 'home' %}">
+                    <!-- <img src="{% static 'img/logo/logo_missa_em_teresina.png' %}" alt="Logo Missa em Teresina" class="logo-image"> -->
+                    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                <img src="{% static 'img/logo/missaemteresina.svg' %}" alt="Logo Missa em Teresina" class="logo-image">
+
+                </a>
+            </div>
+
+            <!-- Menu Hamburguer para Mobile -->
+            <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="{% url 'ultimas_noticias' %}">Notícias</a></li>
+                    <li><a href="{% url 'listar_igrejas' %}">Igrejas</a></li>
+                    <li><a href="{% url 'celebracoes' %}">Celebrações</a></li>
+                    <li><a href="{% url 'contato' %}">Contato</a></li>
+                </ul>
+                <a href="https://missaemteresina.com.br/celebracoes/?categoria=missa" class="btn btn-gold">Encontrar Missa</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+
+        {% block content %}
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+
+                    {% if not tem_igrejas %}
+                    <span class="tagline">Plataforma em preparação</span>
+                    <h1>Em breve, você encontrará missas e igrejas em Teresina por aqui</h1>
+                    <p>
+                        Estamos organizando as informações das igrejas, comunidades e horários de celebrações
+                        para oferecer uma busca simples, confiável e acessível aos fiéis.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="{% url 'contato' %}" class="btn btn-gold btn-large">
+                            Enviar informação de uma igreja
+                        </a>
+                        <a href="{% url 'sobre' %}" class="btn btn-outline">
+                            Conhecer o projeto
+                        </a>
+                    </div>
+
+                    {% elif not tem_celebracoes %}
+                    <span class="tagline">Igrejas em cadastramento</span>
+                    <h1>As igrejas já começaram a ser mapeadas</h1>
+                    <p>
+                        Os horários das missas e celebrações ainda estão sendo organizados.
+                        Em breve, você poderá consultar dias, horários e locais diretamente pela plataforma.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="{% url 'listar_igrejas' %}" class="btn btn-gold btn-large">
+                            Ver Igrejas
+                        </a>
+                        <a href="{% url 'contato' %}" class="btn btn-outline">
+                            Sugerir horário
+                        </a>
+                    </div>
+
+                    {% else %}
+                    <span class="tagline">Sua jornada de fé começa aqui</span>
+                    <h1>Encontre a missa mais próxima de você</h1>
+                    <p>
+                        Conecte-se com sua fé. Localize igrejas, horários de celebrações e comunidades
+                        em toda a capital piauiense com clareza e agilidade.
+                    </p>
+
+                    <div class="hero-btns">
+                        <a href="https://missaemteresina.com.br/celebracoes/?categoria=missa" class="btn btn-gold btn-large">
+                            Buscar Missas
+                        </a>
+                        <a href="{% url 'sobre' %}" class="btn btn-outline">
+                            Quem Somos
+                        </a>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="hero-image">
+                    <div class="eucharist-illustration">
+                        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <!-- Gradiente para o Cálice de Ouro -->
+                                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#B8860B;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#D4A72C;stop-opacity:1" />
+                                    <stop offset="70%" style="stop-color:#F3E5AB;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+                                </linearGradient>
+
+                                <!-- Gradiente Suave para a Hóstia -->
+                                <radialGradient id="hostGradient">
+                                    <stop offset="80%" style="stop-color:#FFFFFF;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#F4F1E8;stop-opacity:1" />
+                                </radialGradient>
+
+                                <!-- Brilho Externo -->
+                                <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="5" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+
+
+                            <!-- Aura de Luz ao Fundo -->
+                            <g class="anim-rays">
+                                <circle cx="200" cy="180" r="80" fill="url(#goldGradient)" opacity="0.1" />
+                                <g stroke="#D4A72C" stroke-width="2" stroke-linecap="round" opacity="0.5">
+                                    <line x1="200" y1="90" x2="200" y2="60" />
+                                    <line x1="263" y1="117" x2="285" y2="95" />
+                                    <line x1="290" y1="180" x2="320" y2="180" />
+                                    <line x1="263" y1="243" x2="285" y2="265" />
+                                    <line x1="137" y1="117" x2="115" y2="95" />
+                                    <line x1="110" y1="180" x2="80" y2="180" />
+                                    <line x1="137" y1="243" x2="115" y2="265" />
+                                </g>
+                            </g>
+
+                            <!-- Grupo da Hóstia (Flutuante) -->
+                            <g class="anim-host-group">
+                                <circle class="host-body" cx="200" cy="180" r="45" fill="url(#hostGradient)"
+                                    stroke="#E9E5D8" stroke-width="1" />
+                                <!-- Cruz Orgânica na Hóstia -->
+                                <g stroke="#D4A72C" stroke-width="1.5" stroke-linecap="round" opacity="0.4">
+                                    <line x1="200" y1="165" x2="200" y2="195" />
+                                    <line x1="185" y1="180" x2="215" y2="180" />
+                                </g>
+                            </g>
+
+                            <!-- Cálice (Sólido e Elegante) -->
+                            <g class="chalice-group">
+                                <!-- Copa -->
+                                <path class="chalice-part"
+                                    d="M140 220C140 220 140 310 200 310C260 310 260 220 260 220H140Z"
+                                    fill="url(#goldGradient)" />
+                                <!-- Haste -->
+                                <rect class="chalice-part" x="194" y="300" width="12" height="60"
+                                    fill="url(#goldGradient)" />
+                                <!-- Detalhe da Haste (Nó) -->
+                                <ellipse cx="200" cy="325" rx="15" ry="8" fill="url(#goldGradient)" />
+                                <!-- Base -->
+                                <path class="chalice-part"
+                                    d="M150 370C150 360 170 355 200 355C230 355 250 360 250 370V380H150V370Z"
+                                    fill="url(#goldGradient)" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE LINKS RÁPIDOS -->
+        <section class="quick-links section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Recursos Espirituais</h2>
+                    <p>Encontre ferramentas essenciais para fortalecer sua caminhada de fé e vida sacramental.</p>
+                </div>
+
+                <div class="quick-links-grid">
+                    <!-- Card 1: Exame de Consciência -->
+                    <a href="{% url 'exame_consciencia' %}" class="quick-card">
+                        <div class="quick-card__icon-box">
+                            <i class="fas fa-heart"></i> <!-- Placeholder para Ícone -->
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                </path>
+                            </svg>
+                        </div>
+                        <h3>Exame de Consciência</h3>
+                        <p>Prepare-se para o Sacramento da Confissão com um guia prático.</p>
+                        <span class="quick-card__btn">Consultar <i class="fas fa-chevron-right"></i></span>
+                    </a>
+
+                    <!-- Card 2: Liturgia do Dia -->
+                    <a href="{% url 'liturgia' %}" class="quick-card">
+                        <div class="quick-card__icon-box">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Liturgia do Dia</h3>
+                        <p>Acompanhe as leituras, salmos e o Evangelho de hoje.</p>
+                        <span class="quick-card__btn">Ler agora <i class="fas fa-chevron-right"></i></span>
+                    </a>
+
+                    <!-- Card 3: Santo do Dia -->
+                    <a href="{% url 'santo_do_dia' %}" class="quick-card">
+                        <div class="quick-card__icon-box">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Santo do Dia</h3>
+                        <p>Conheça a história e o exemplo de vida do santo celebrado hoje.</p>
+                        <span class="quick-card__btn">Conhecer <i class="fas fa-chevron-right"></i></span>
+                    </a>
+
+                    <!-- Card 4: Orações -->
+                    <a href="{% url 'listar_oracoes' %}" class="quick-card">
+                        <div class="quick-card__icon-box">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                                <!-- Mão esquerda -->
+                                <path d="M6.5 13.5 9 11V5.5a1 1 0 0 1 2 0V10"></path>
+                                <path d="M9 10V4.5a1 1 0 0 1 2 0V10"></path>
+
+                                <!-- Mão direita -->
+                                <path d="M17.5 13.5 15 11V5.5a1 1 0 0 0-2 0V10"></path>
+                                <path d="M15 10V4.5a1 1 0 0 0-2 0V10"></path>
+
+                                <!-- Palmas unidas -->
+                                <path d="M9 10c0 3 1.5 5 3 6"></path>
+                                <path d="M15 10c0 3-1.5 5-3 6"></path>
+
+                                <!-- Punhos/mangas -->
+                                <path d="M3 17c2-2 4-3 6-3"></path>
+                                <path d="M21 17c-2-2-4-3-6-3"></path>
+
+                                <!-- Base das mãos -->
+                                <path d="M8 18c1.5.8 6.5.8 8 0"></path>
+
+                            </svg>
+                        </div>
+                        <h3>Orações</h3>
+                        <p>Um devocionário com as principais preces da tradição católica.</p>
+                        <span class="quick-card__btn">Rezar <i class="fas fa-chevron-right"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRÓXIMAS MISSAS -->
+        <section id="proximas-missas" class="missas-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Celebrações de hoje e amanhã</span>
+
+                    {% if not tem_igrejas %}
+                    <h2>Missas em breve</h2>
+                    <p>As informações ainda estão sendo cadastradas pela equipe responsável.</p>
+                    {% elif not tem_celebracoes %}
+                    <h2>Horários em atualização</h2>
+                    <p>As igrejas já estão cadastradas, mas os horários das celebrações ainda serão adicionados.</p>
+                    {% else %}
+                    <h2>Próximas Missas</h2>
+                    <p>Não perca o momento da comunhão. Encontre as celebrações mais próximas.</p>
+                    {% endif %}
+                </div>
+
+                {% if proximas_missas %}
+                <div class="missas-grid">
+                    {% for item in proximas_missas %}
+                    <article class="missa-card {% if item.label_data == 'Hoje' %}missa-card--today{% endif %}">
+                        <div class="missa-card__figure">
+                            <a href="{{ item.igreja.get_absolute_url }}">
+                                {% if item.igreja.imagem %}
+                                <img src="{{ item.igreja.imagem.url }}" alt="{{ item.igreja.nome }}" class="missa-card__img">
+                            {% else %}
+                                <img src="{% static 'img/logo/logo_missa_em_teresina.png' %}" alt="{{ item.igreja.nome }}" class="missa-card__img missa-card__img--placeholder">
+                            {% endif %}
+                            </a>
+
+                            <div
+                                class="missa-card__badge {% if item.label_data == 'Hoje' %}missa-card__badge--gold{% endif %}">
+                                {{ item.label_data }}
+                            </div>
+                        </div>
+
+                        <div class="missa-card__content">
+                            <div class="missa-card__time">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                <span>{{ item.horario }}</span>
+                            </div>
+
+                            <h3 class="missa-card__title">
+                                <a href="{{ item.igreja.get_absolute_url }}">{{ item.igreja.nome }}</a>
+                            </h3>
+
+                            <div class="missa-card__location">
+                                <span class="missa-card__neighborhood">
+                                {{ item.igreja.bairro|default:"Teresina" }}
+                            </span>
+                                <p class="missa-card__address">
+                                    {{ item.igreja.endereco|truncatechars:60 }}
+                                </p>
+                            </div>
+
+                            <div class="missa-card__actions">
+                                <a href="{{ item.igreja.get_absolute_url }}" class="btn-action btn-action--secondary">
+                                    Horários
+                                </a>
+
+                                {% if item.igreja.latitude and item.igreja.longitude %}
+                                <a href="https://www.google.com/maps/dir/?api=1&destination={{ item.igreja.latitude }},{{ item.igreja.longitude }}"
+                                    target="_blank" class="btn-action btn-action--primary">
+                                    Mapa
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+
+                {% else %}
+                <div class="missas-empty missas-empty--featured">
+                    <div class="missas-empty__icon">⛪</div>
+
+                    {% if not tem_igrejas %}
+                    <h3>Nenhuma igreja cadastrada ainda</h3>
+                    <p>
+                        A plataforma está pronta para receber os dados das igrejas, capelas e comunidades.
+                        Assim que os cadastros forem realizados, os fiéis poderão consultar endereços,
+                        contatos e horários de celebrações.
+                    </p>
+
+                    <div class="missas-empty__actions">
+                        <a href="{% url 'contato' %}" class="btn btn-gold">
+                            Enviar dados de uma igreja
+                        </a>
+                        <a href="{% url 'sobre' %}" class="btn btn-outline">
+                            Entender o projeto
+                        </a>
+                    </div>
+
+                    {% elif not tem_celebracoes %}
+                    <h3>Nenhuma missa cadastrada ainda</h3>
+                    <p>
+                        As igrejas já começaram a ser organizadas, mas os horários das missas ainda não foram
+                        publicados.
+                        Você pode acompanhar a lista de igrejas ou enviar uma sugestão de atualização.
+                    </p>
+
+                    <div class="missas-empty__actions">
+                        <a href="{% url 'listar_igrejas' %}" class="btn btn-gold">
+                            Ver Igrejas
+                        </a>
+                        <a href="{% url 'contato' %}" class="btn btn-outline">
+                            Sugerir horário
+                        </a>
+                    </div>
+
+                    {% else %}
+                    <h3>Nenhuma missa para hoje ou amanhã</h3>
+                    <p>
+                        Não encontramos celebrações futuras neste período.
+                        Consulte a lista completa ou tente novamente mais tarde.
+                    </p>
+
+                    <div class="missas-empty__actions">
+                        <a href="{% url 'celebracoes' %}" class="btn btn-gold">
+                            Ver todas as celebrações
+                        </a>
+                        <a href="{% url 'listar_igrejas' %}" class="btn btn-outline">
+                            Ver Igrejas
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- SOBRE SECTION -->
+        <section id="sobre" class="about section-padding">
+            <div class="container about-wrapper">
+                <div class="about-content">
+                    <span class="subtitle">Propósito & Devoção</span>
+
+                    {% if not tem_igrejas %}
+                    <h2>Um projeto em construção a serviço da fé</h2>
+                    <p>
+                        O <strong>Missa em Teresina</strong> nasceu para facilitar o acesso dos fiéis
+                        às informações das igrejas, missas e celebrações da cidade.
+                    </p>
+                    <p>
+                        Neste momento, a plataforma está sendo preparada para receber dados confiáveis
+                        e organizados. A proposta é reunir, em um só lugar, informações que hoje muitas
+                        vezes ficam espalhadas em redes sociais, murais ou grupos de mensagens.
+                    </p>
+                    {% else %}
+                    <h2>Nossa Missão</h2>
+                    <p>
+                        O <strong>Missa em Teresina</strong> nasceu do desejo de facilitar o encontro
+                        entre o fiel e a Eucaristia. Em um mundo cada vez mais digital, usamos a tecnologia
+                        como ponte para o sagrado.
+                    </p>
+                    <p>
+                        Nossa plataforma centraliza informações de igrejas e celebrações, ajudando você
+                        a encontrar horários, endereços e comunidades com mais praticidade.
+                    </p>
+                    {% endif %}
+
+                    <div class="about-quote">
+                        <p>"Onde dois ou três estiverem reunidos em meu nome, eu estou ali, no meio deles."</p>
+                    </div>
+                </div>
+
+                <div class="about-visual-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">⛪</div>
+
+                        {% if tem_igrejas %}
+                        <span class="stat-number">{{ total_igrejas }}</span>
+                        <span class="stat-label">Igrejas Cadastradas</span>
+                        {% else %}
+                        <span class="stat-number">Em breve</span>
+                        <span class="stat-label">Igrejas Cadastradas</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="stat-card featured">
+                        <div class="stat-icon">✨</div>
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Gratuito e Voluntário</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🕒</div>
+
+                        {% if tem_celebracoes %}
+                        <span class="stat-number">{{ total_celebracoes }}</span>
+                        <span class="stat-label">Celebrações Cadastradas</span>
+                        {% else %}
+                        <span class="stat-number">Em revisão</span>
+                        <span class="stat-label">Horários de Celebrações</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">📍</div>
+                        <span class="stat-label">Informações organizadas por localização</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="hc-section section-padding">
+            <div class="container">
+                <div class="hc-wrapper">
+
+                    <div class="hc-info-column">
+                        <div class="hc-header">
+                            <span class="hc-subtitle">Canais de Apoio</span>
+
+                            {% if not tem_igrejas %}
+                            <h2 class="hc-title">Ajude a construir essa base</h2>
+                            <p class="hc-description">
+                                Conhece uma igreja, capela ou comunidade que deve aparecer aqui?
+                                Envie as informações para nossa equipe.
+                            </p>
+                            {% else %}
+                            <h2 class="hc-title">Fale Conosco</h2>
+                            <p class="hc-description">
+                                Dúvidas, sugestões ou atualizações de horários?
+                                Estamos prontos para ouvir você.
+                            </p>
+                            {% endif %}
+                        </div>
+
+                        <div class="hc-info-list">
+                            <div class="hc-info-item">
+                                <span class="hc-icon">📧</span>
+                                <div class="hc-info-text">
+                                    <strong>E-mail</strong>
+                                    <p>contato@missaemteresina.com.br</p>
+                                </div>
+                            </div>
+
+                            <div class="hc-info-item">
+                                <span class="hc-icon">📱</span>
+                                <div class="hc-info-text">
+                                    <strong>Redes Sociais</strong>
+                                    <p>@missaemteresina</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hc-alert-box">
+                            {% if not tem_igrejas %}
+                            <p>
+                                <strong>Sugestão:</strong> informe nome da igreja, bairro, endereço,
+                                telefone e horários conhecidos.
+                            </p>
+                            {% else %}
+                            <p>
+                                <strong>Aviso:</strong> para atualizações de horários, favor informar
+                                o nome da paróquia e o bairro.
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="hc-form-card">
+                        <form action="{% url 'home' %}" method="POST" class="hc-form">
+                            {% csrf_token %}
+
+                            {% if messages %}
+                            {% for message in messages %}
+                            <div class="form-message {{ message.tags }}">
+                                {{ message }}
+                            </div>
+                            {% endfor %}
+                            {% endif %}
+
+                            <div class="hc-form-group">
+                                <label for="hc-name">Nome Completo</label>
+                                <input type="text" id="hc-name" name="nome" placeholder="Ex: João Silva" required>
+                            </div>
+
+                            <div class="hc-form-row">
+                                <div class="hc-form-group">
+                                    <label for="hc-email">E-mail</label>
+                                    <input type="email" id="hc-email" name="email" placeholder="seu@email.com" required>
+                                </div>
+
+                                <div class="hc-form-group">
+                                    <label for="hc-tel">Telefone</label>
+                                    <input type="tel" id="hc-tel" name="telefone" placeholder="(86) 99999-9999">
+                                </div>
+                            </div>
+
+                            <div class="hc-form-group">
+                                <label for="hc-message">Mensagem</label>
+
+                                {% if not tem_igrejas %}
+                                <textarea id="hc-message" name="mensagem" rows="5" placeholder="Informe o nome da igreja, bairro, endereço e horários que você conhece." required></textarea>
+                                {% else %}
+                                <textarea id="hc-message" name="mensagem" rows="5" placeholder="Como podemos ajudar?" required></textarea>
+                                {% endif %}
+                            </div>
+
+                            <button type="submit" class="hc-btn-submit">
+                        Enviar Mensagem
+                    </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3 style="color: white; margin-bottom: 15px;">Missa em Teresina</h3>
+                <p>Conectamos o católico teresinense à igreja mais próxima facilitando o encontro com Jesus Eucarístico.</p>
+            </div>
+            <div class="footer-links">
+                <h4 style="color: white;">Links Rápidos</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Início</a></li>
+                    <li><a href="{% url 'listar_igrejas' %}">Igrejas</a></li>
+                    <li><a href="{% url 'ultimas_noticias' %}">Notícias</a></li>
+                    <li><a href="{% url 'liturgia' %}">Liturgia Diária</a></li>
+                    <li><a href="{% url 'listar_sacerdotes' %}"> Sacerdotes</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4 style="color: white;">Acompanhe</h4>
+                <p>Siga-nos para atualizações.</p>
+
+                <div class="footer-social-buttons">
+                    <a href="https://www.instagram.com/missaemteresina/" target="_blank" rel="noopener noreferrer"
+                        class="footer-social-btn instagran" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+
+                    <a href="https://www.facebook.com/missaemteresina" target="_blank" rel="noopener noreferrer"
+                        class="footer-social-btn facebook" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.23.2 2.23.2v2.46H15.2c-1.24 0-1.63.78-1.63 1.57v1.89h2.77l-.44 2.9h-2.33V22c4.78-.75 8.43-4.91 8.43-9.93z" />
+                        </svg>
+                    </a>
+
+                    <a href="https://twitter.com/missaemteresina" target="_blank" rel="noopener noreferrer"
+                        class="footer-social-btn twitter" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor">
+                            <path
+                                d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="ano-atual"></span> Missa em Teresina. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/obterAno.js' %}"></script>
+    <script src="{% static 'js/obterLocalizacao.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const hamburger = document.getElementById("hamburger");
+            const navMenu = document.getElementById("nav-menu");
+
+            if (!hamburger || !navMenu) {
+                console.error("Botão hambúrguer ou menu não encontrado.");
+                return;
+            }
+
+            const linksMenu = navMenu.querySelectorAll("a");
+
+            hamburger.addEventListener("click", function (event) {
+                event.stopPropagation();
+
+                hamburger.classList.toggle("active");
+                navMenu.classList.toggle("active");
+            });
+
+            navMenu.addEventListener("click", function (event) {
+                event.stopPropagation();
+            });
+
+            linksMenu.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    hamburger.classList.remove("active");
+                    navMenu.classList.remove("active");
+                });
+            });
+
+            document.addEventListener("click", function () {
+                hamburger.classList.remove("active");
+                navMenu.classList.remove("active");
+            });
+        });
+
+
+
+          if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("/service-worker.js")
+                    .then(function () {
+                        console.log("Service Worker registrado com sucesso.");
+        })
+        .catch(function (error) {
+          console.log("Erro ao registrar Service Worker:", error);
+        });
+    });
+  }
+    </script>
+
+    {% block js %} {% endblock %}
+</body>
+
+</html>

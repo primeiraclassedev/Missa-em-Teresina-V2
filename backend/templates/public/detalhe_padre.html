@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block css %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="{% static 'css/padre.css' %}">
+
+<link rel="stylesheet" href="{% static 'css/share-buttons.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<main class="clerigo-page">
+    <section class="clerigo-hero">
+        <div class="container">
+            <div class="clerigo-hero-wrapper">
+                <div class="clerigo-hero-content">
+                    <span class="clerigo-badge">
+                        {% if clerigo.grau_ordem == "BISPO" or clerigo.grau_ordem == "ARCEBISPO" %} Episcopado
+                        {% elif clerigo.monsenhor %} Monsenhor
+                        {% elif clerigo.grau_ordem == "DIACONO" %} Diaconato
+                        {% else %} Presbiterato {% endif %}
+                    </span>
+                    
+                    <h1 class="clerigo-full-name">{{ clerigo.nome }}</h1>
+
+                    <!-- [ALTERAÇÃO 1]: Exibição da Ordem no Hero -->
+                    {% if clerigo.religioso %}
+                        <p class="clerigo-religious-order">
+                            <i class="fa-solid fa-cross"></i> 
+                            {{ clerigo.ordem }}{% if clerigo.sigla_ordem %} ({{ clerigo.sigla_ordem }}){% endif %}
+                        </p>
+                    {% endif %}
+                    
+                    {% if clerigo.oficio %}
+                        <p class="clerigo-tagline"><i class="fa-solid fa-briefcase"></i> {{ clerigo.oficio }}</p>
+                    {% endif %}
+
+<div class="share-buttons"  id="igreja">
+                    <span class="share-label"></span>
+
+                    <a href="#" class="share-btn whatsapp" id="share-whatsapp" title="Compartilhar no WhatsApp"
+                        aria-label="Compartilhar no WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+
+                    <a href="#" class="share-btn facebook" id="share-facebook" title="Compartilhar no Facebook"
+                        aria-label="Compartilhar no Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" class="share-btn twitter" id="share-twitter" title="Compartilhar no Twitter"
+                        aria-label="Compartilhar no Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" class="share-btn telegram" id="share-telegram" title="Compartilhar no Telegram"
+                        aria-label="Compartilhar no Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <button class="share-btn copy" id="share-copy" title="Copiar link" aria-label="Copiar link">
+                        <i class="fa-solid fa-link"></i>
+                    </button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="clerigo-details section-padding">
+        <div class="container">
+            <div class="clerigo-grid">
+                <aside class="clerigo-sidebar">
+                    <div class="profile-card">
+                        <!-- [ALTERAÇÃO 2]: Container preparado para 16:9 via CSS -->
+                        <div class="profile-img-container">
+                            {% if clerigo.foto %}
+                                <img src="{{ clerigo.foto.url }}" alt="{{ clerigo.nome }}" class="profile-img">
+                            {% elif clerigo.link_foto %}
+                                <img src="{{ clerigo.link_foto }}" alt="{{ clerigo.nome }}" class="profile-img">
+                            {% else %}
+                                <div class="profile-placeholder">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                            {% endif %}
+                            
+                        </div>
+
+                        <div class="profile-quick-info">
+                            <div class="info-row">
+                                <span class="info-label">Idade</span>
+                                <span class="info-value">{{ clerigo.idade }} anos</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Ministério</span>
+                                <span class="info-value">{{ clerigo.idade_ministerio }} anos</span>
+                            </div>
+                            <!-- [ALTERAÇÃO 1.2]: Ordem nas informações rápidas se houver -->
+                            {% if clerigo.religioso %}
+                            <div class="info-row full-width">
+                                <span class="info-label">Vida Religiosa</span>
+                                <span class="info-value">{{ clerigo.sigla_ordem|default:clerigo.ordem }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="profile-socials">
+                            {% if clerigo.instagram %}
+                                <a href="{{ clerigo.instagram_url }}" target="_blank" class="social-icon ins" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            {% endif %}
+                            {% if clerigo.facebook %}
+                                <a href="{{ clerigo.facebook }}" target="_blank" class="social-icon fac" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            {% endif %}
+                            {% if clerigo.youtube %}
+                                <a href="{{ clerigo.youtube }}" target="_blank" class="social-icon you" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            {% endif %}
+                            {% if clerigo.email %}
+                                <a href="mailto:{{ clerigo.email }}" class="social-icon mail" title="E-mail"><i class="fa-solid fa-envelope"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="clerigo-main-content">
+                    <article class="content-block">
+                        <h2 class="block-title">Sobre {{ clerigo }}</h2>
+                        <div class="bio-text">
+                        {% if clerigo.biografia %}
+                            {{ clerigo.biografia|linebreaks }}
+                        {% else %}
+                            <p class="text-muted">Biografia em processo de atualização.</p>
+                        {% endif %}
+                        </div>
+                    </article>
+
+                    <div class="sacramental-grid">
+                        <div class="sacramental-card">
+                            <i class="fa-solid fa-cake-candles"></i>
+                            <div><strong>Nascimento</strong><span>{{ clerigo.data_nasc|date:"d/m/Y" }}</span></div>
+                        </div>
+                        {% if clerigo.data_ordenacao_diaconal %}
+                        <div class="sacramental-card">
+                            <i class="fa-solid fa-hands-praying"></i>
+                            <div><strong>Ord. Diaconal</strong><span>{{ clerigo.data_ordenacao_diaconal|date:"d/m/Y" }}</span></div>
+                        </div>
+                        {% endif %}
+                        {% if clerigo.data_ordenacao_presbiteral %}
+                        <div class="sacramental-card">
+                            <i class="fa-solid fa-hands-praying"></i>
+                            <div><strong>Ord. Presbiteral</strong><span>{{ clerigo.data_ordenacao_presbiteral|date:"d/m/Y" }}</span></div>
+                        </div>
+                        {% endif %}
+                        {% if clerigo.data_ordenacao_episcopal %}
+                        <div class="sacramental-card">
+                            <i class="fa-solid fa-hands-praying"></i>
+                            <div><strong>Ord. Episcopal</strong><span>{{ clerigo.data_ordenacao_episcopal|date:"d/m/Y" }}</span></div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <section class="celebration-section">
+                        <h2 class="block-title">Onde Celebra</h2>
+                        <div class="church-cards-grid">
+                            {% for igreja in clerigo.igrejas.all %}
+                            <a href="{{ igreja.get_absolute_url }}" class="church-mini-card">
+                                <div class="church-mini-img">
+                                    {% if igreja.imagem %}<img src="{{ igreja.imagem.url }}" alt="{{ igreja.nome }}">
+                                    {% else %}<img src="{% static 'img/logo/logo_missa_em_teresina.png' %}" alt="{{ igreja.nome }}">{% endif %}
+                                </div>
+                                <div class="church-mini-body">
+                                    <span class="church-bairro">{{ igreja.bairro|default:"Teresina" }}</span>
+                                    <h3 class="church-title">{{ igreja.nome }}</h3>
+                                    <span class="btn-link">Ver Horários <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                            </a>
+                            {% empty %}
+                            <div class="empty-state"><p>Não há informações de igrejas fixas cadastradas para este clérigo.</p></div>
+                            {% endfor %}
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% endblock %}
+
+
+{% block js %}
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const whatsapp = document.getElementById('share-whatsapp');
+    const facebook = document.getElementById('share-facebook');
+    const twitter = document.getElementById('share-twitter');
+    const telegram = document.getElementById('share-telegram');
+    const copy = document.getElementById('share-copy');
+
+    const currentUrl = window.location.href;
+
+    const clerigoElement = document.querySelector('.clerigo-full-name');
+    const nomeClerigo = clerigoElement
+        ? clerigoElement.textContent.trim()
+        : 'este clérigo';
+
+    // WhatsApp e Telegram
+    const shareText = `Conheça ${nomeClerigo}: ${currentUrl}`;
+
+    // X (Twitter)
+    const twitterText = `Conheça ${nomeClerigo}.`;
+
+    if (whatsapp) {
+        whatsapp.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (facebook) {
+        facebook.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (twitter) {
+        twitter.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(twitterText)}&url=${encodeURIComponent(currentUrl)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (telegram) {
+        telegram.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const url = `https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(shareText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+    }
+
+    if (copy) {
+        copy.addEventListener('click', async function (e) {
+            e.preventDefault();
+
+            try {
+                await navigator.clipboard.writeText(currentUrl);
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+
+            } catch (error) {
+
+                console.error('Erro ao copiar:', error);
+
+                const input = document.createElement('input');
+                input.value = currentUrl;
+
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                input.remove();
+
+                this.innerHTML = '<i class="fa-solid fa-check"></i>';
+
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa-solid fa-link"></i>';
+                }, 2000);
+            }
+        });
+    }
+
+});
+</script>
+
+<script type="application/ld+json">
+    {{ clerigo.get_schema_json }}
+</script>
+
+{% endblock %}

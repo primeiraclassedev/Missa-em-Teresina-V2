@@ -1,0 +1,62 @@
+/* ==========================================================================
+   ESTILOS DO BOTÃO DE ARQUIVO DE NOTÍCIAS (CTA)
+   ========================================================================== */
+
+.more-news-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 60px; /* Espaçamento generoso após o grid */
+    padding-bottom: 20px;
+}
+
+.btn-archive {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px; /* Espaço entre o texto e o ícone */
+    padding: 16px 40px;
+    background-color: var(--accent); /* Dourado padrão do projeto */
+    color: var(--primary); /* Azul escuro para contraste */
+    font-family: var(--sans); /* Mantendo a fonte de texto do projeto */
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px; /* Formato pílula moderno */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 4px 15px rgba(212, 167, 44, 0.25);
+    border: 2px solid var(--accent);
+}
+
+.btn-archive i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+/* EFEITO DE HOVER */
+.btn-archive:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(12, 32, 54, 0.15);
+}
+
+/* Efeito no ícone durante o hover */
+.btn-archive:hover i {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* AJUSTE PARA DISPOSITIVOS MÓVEIS */
+@media (max-width: 768px) {
+    .more-news-action {
+        margin-top: 40px;
+    }
+    
+    .btn-archive {
+        width: 100%; /* No mobile, o botão ocupa a largura total para facilitar o clique */
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+    }
+}

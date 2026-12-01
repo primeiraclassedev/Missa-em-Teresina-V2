@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    {{ titulo|default:"Santo do Dia" }} - Missa em Teresina
+{% endblock %}
+
+{% block keywords %}santo do dia, liturgia católica, santos católicos, missa em teresina{% endblock %}
+
+{% block og_title %}
+    {{ titulo|default:"Santo do Dia" }} - Missa em Teresina
+{% endblock %}
+
+{% block og_description %}
+    Confira o santo do dia de hoje na Liturgia Católica.
+{% endblock %}
+
+{% block og_image %}
+    {% if imagem_url %}
+        {{ imagem_url }}
+    {% else %}
+        {% static 'img/logo/logo_1200x630.png' %}
+    {% endif %}
+{% endblock %}
+
+{% block twitter_title %}
+    {{ titulo|default:"Santo do Dia" }} - Missa em Teresina
+{% endblock %}
+
+{% block twitter_description %}
+    Confira o santo do dia de hoje na Liturgia Católica.
+{% endblock %}
+
+{% block twitter_image %}
+    {% if imagem_url %}
+        {{ imagem_url }}
+    {% else %}
+        {% static 'img/logo/logo_1200x630.png' %}
+    {% endif %}
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/santo_do_dia.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="santo-do-dia-page">
+
+    {% if erro %}
+        <!-- ESTADO DE ERRO -->
+        <section class="lp-container lp-error-wrapper" aria-labelledby="erro-santo-do-dia">
+            <div class="lp-error-card">
+                <span class="lp-error-icon" aria-hidden="true">⚠️</span>
+                <h1 id="erro-santo-do-dia">Ops! Algo deu errado</h1>
+                <p>{{ mensagem_erro }}</p>
+                <a href="{% url 'home' %}" class="lp-btn-back">Voltar para o Início</a>
+            </div>
+        </section>
+
+    {% else %}
+
+        <!-- HERO -->
+        <section class="lp-hero" aria-labelledby="titulo-santo-do-dia">
+            <div class="lp-container">
+                <div class="lp-hero-content">
+                    {% if data_formatada %}
+                        <span class="lp-tagline">{{ data_formatada }}</span>
+                    {% endif %}
+
+                    <h1 id="titulo-santo-do-dia" class="lp-hero-title">
+                        {{ titulo|default:"Santo do Dia" }}
+                    </h1>
+                </div>
+            </div>
+        </section>
+
+        {% if aviso %}
+            <section class="lp-container lp-alert-wrapper" aria-label="Aviso sobre o Santo do Dia">
+                <div class="lp-error-card lp-warning-card">
+                    <span class="lp-error-icon" aria-hidden="true">ℹ️</span>
+                    <p>{{ mensagem_aviso }}</p>
+                </div>
+            </section>
+        {% endif %}
+
+        <div class="lp-container lp-main-grid">
+
+            <!-- COLUNA PRINCIPAL -->
+            <article class="lp-content-column">
+
+                {% if imagem_url %}
+                    <figure class="lp-article-figure">
+                        <img
+                            src="{{ imagem_url }}"
+                            alt="{{ titulo|default:'Imagem do Santo do Dia' }}"
+                            class="lp-article-image"
+                            loading="lazy"
+                            decoding="async"
+                            referrerpolicy="no-referrer"
+                        >
+                    </figure>
+                {% endif %}
+
+                {% for secao in secoes %}
+                    <section class="lp-reading-section lp-antifona">
+                        <h2 class="lp-section-label">{{ secao.titulo }}</h2>
+
+                        <div class="lp-text-card">
+                            <p class="lp-reading-body">{{ secao.conteudo }}</p>
+                        </div>
+                    </section>
+                {% empty %}
+                    <section class="lp-reading-section lp-antifona">
+                        <div class="lp-text-card">
+                            <p class="lp-reading-body">
+                                O conteúdo do Santo do Dia não está disponível no momento.
+                            </p>
+                        </div>
+                    </section>
+                {% endfor %}
+
+                {% if fonte or url_original %}
+                    <section class="lp-reading-section lp-antifona">
+                        <h2 class="lp-section-label">Fonte</h2>
+
+                        <div class="lp-text-card">
+                            {% if fonte %}
+                                <ul class="lp-source-list">
+                                    {% for linha in fonte %}
+                                        <li class="lp-reading-body italic">{{ linha }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+
+                            {% if url_original %}
+                                <p class="lp-reading-body">
+                                    <a
+                                        href="{{ url_original }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="lp-source-link"
+                                    >
+                                        Ver conteúdo original
+                                    </a>
+                                </p>
+                            {% endif %}
+                        </div>
+                    </section>
+                {% endif %}
+
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="lp-sidebar" aria-label="Informações complementares">
+                <div class="lp-sticky-sidebar">
+
+                    {% if oracao %}
+                        <section class="lp-sidebar-box">
+                            <h2 class="lp-sidebar-title">Oração</h2>
+
+                            <div class="lp-prayer-item">
+                                {% if oracao_linhas %}
+                                    {% for linha in oracao_linhas %}
+                                        <p>{{ linha }}</p>
+                                    {% endfor %}
+                                {% else %}
+                                    <p>{{ oracao|linebreaksbr }}</p>
+                                {% endif %}
+                            </div>
+                        </section>
+                    {% endif %}
+
+                    {% if outros_santos %}
+                        <section class="lp-sidebar-box">
+                            <h2 class="lp-sidebar-title">
+                                Outros santos celebrados em {{ data_formatada }}
+                            </h2>
+
+                            <ul class="lp-prayer-item lp-saints-list">
+                                {% for santo in outros_santos %}
+                                    <li>{{ santo }}</li>
+                                {% endfor %}
+                            </ul>
+                        </section>
+                    {% endif %}
+
+                </div>
+            </aside>
+
+        </div>
+    {% endif %}
+
+</main>
+{% endblock %}
+
+{% block js %}{% endblock %}

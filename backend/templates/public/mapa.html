@@ -1,0 +1,463 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="{% static 'css/mapa.css' %}">
+
+{% endblock %}
+
+{% block auto_localizacao %}false{% endblock %}
+
+{% block content %}
+<div class="church-map-page">
+
+    <section class="map-hero">
+        <div class="container">
+            <h1>Mapa de Igrejas</h1>
+
+            <p>
+                Veja as igrejas cadastradas no mapa e encontre as mais próximas da sua localização.
+            </p>
+
+            <div class="map-actions">
+                <button type="button" class="btn btn-gold" id="btn-usar-localizacao">
+                    Usar minha localização
+                </button>
+
+                <a href="{% url 'listar_igrejas' %}" class="btn btn-outline">
+                    Ver lista de igrejas
+                </a>
+            </div>
+
+            <div class="map-location-status" id="map-location-status">
+                {% if localizacao_disponivel %}
+                Igrejas ordenadas pela distância da sua localização.
+                {% else %}
+                Permita o acesso à localização para ordenar pelas igrejas mais próximas.
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="map-content">
+        <div class="container">
+
+            {% if igrejas_mapa %}
+            <div class="map-layout">
+
+                <aside class="church-list-panel">
+                    <div class="church-list-header">
+                        <h2>Igrejas cadastradas</h2>
+
+                        <p>
+        {{ total_igrejas }} igreja{{ total_igrejas|pluralize }} encontrada{{total_igrejas|pluralize }}.
+                        </p>
+
+                        {% if localizacao_disponivel %}
+                        <p>Ordenadas pela proximidade.</p>
+                        {% else %}
+                        <p>Ordenadas por nome.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="church-list">
+                        {% for igreja in igrejas_mapa %}
+                        <button type="button" class="church-map-card" data-church-id="{{ igreja.id }}">
+                            <strong>{{ igreja.nome }}</strong>
+
+                            <small>
+                                {{ igreja.tipo }}
+                                {% if igreja.bairro %}
+                                • {{ igreja.bairro }}
+                                {% endif %}
+                            </small>
+
+                            <small>
+                                {{ igreja.endereco }}
+                            </small>
+
+                            {% if igreja.distancia_km %}
+                            <span class="church-distance">
+                                {{ igreja.distancia_km }} km de você
+                            </span>
+                            {% endif %}
+                        </button>
+                        {% endfor %}
+                    </div>
+                </aside>
+
+                <div class="map-wrapper">
+                    <div id="mapa-igrejas"></div>
+                </div>
+
+            </div>
+            {% else %}
+            <div class="map-empty">
+                <h2>Nenhuma igreja com localização cadastrada</h2>
+                <p>
+                    Para aparecer no mapa, a igreja precisa ter latitude e longitude preenchidas no cadastro.
+                </p>
+            </div>
+            {% endif %}
+
+        </div>
+    </section>
+
+</div>
+
+{{ igrejas_mapa|json_script:"igrejas-mapa-data" }}
+{% endblock %}
+{% block js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const mapaElemento = document.getElementById("mapa-igrejas");
+        const dadosElemento = document.getElementById("igrejas-mapa-data");
+        const status = document.getElementById("map-location-status");
+        const btnUsarLocalizacao = document.getElementById("btn-usar-localizacao");
+
+        const paramsAtuais = new URLSearchParams(window.location.search);
+        const accuracyUsuario = paramsAtuais.get("accuracy");
+        const localizacaoStatus = paramsAtuais.get("localizacao");
+        const erroGeo = paramsAtuais.get("erro_geo");
+
+        const latitudeUsuarioRaw = "{{ latitude_usuario|default_if_none:'' }}";
+        const longitudeUsuarioRaw = "{{ longitude_usuario|default_if_none:'' }}";
+
+        const RAIO_EXIBICAO_METROS = 3000;
+        const centroPadraoTeresina = [-5.0892, -42.8016];
+
+        function normalizarNumero(valor) {
+            if (valor === null || valor === undefined || valor === "") {
+                return NaN;
+            }
+
+            return Number(String(valor).replace(",", ".").trim());
+        }
+
+        function escaparHtml(valor) {
+            return String(valor ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function montarUrlMaps(igreja, latitude, longitude) {
+            if (igreja.maps) {
+                return escaparHtml(igreja.maps);
+            }
+
+            return `https://www.google.com/maps?q=${latitude},${longitude}`;
+        }
+
+        const latitudeUsuario = normalizarNumero(latitudeUsuarioRaw);
+        const longitudeUsuario = normalizarNumero(longitudeUsuarioRaw);
+
+        const temLocalizacaoUsuario =
+            Number.isFinite(latitudeUsuario) &&
+            Number.isFinite(longitudeUsuario) &&
+            latitudeUsuario >= -90 &&
+            latitudeUsuario <= 90 &&
+            longitudeUsuario >= -180 &&
+            longitudeUsuario <= 180;
+
+        function atualizarMensagemLocalizacao() {
+            if (!status) {
+                return;
+            }
+
+            if (temLocalizacaoUsuario && accuracyUsuario) {
+                status.textContent = `Localização capturada. Exibindo igrejas em um raio de ${RAIO_EXIBICAO_METROS / 1000} km. Precisão aproximada: ${accuracyUsuario} metros.`;
+                return;
+            }
+
+            if (temLocalizacaoUsuario) {
+                status.textContent = `Localização capturada. Exibindo igrejas em um raio de ${RAIO_EXIBICAO_METROS / 1000} km.`;
+                return;
+            }
+
+            if (localizacaoStatus === "negada") {
+                status.textContent = "Permissão de localização negada. Ative a localização no navegador para buscar igrejas próximas.";
+                return;
+            }
+
+            if (localizacaoStatus === "indisponivel") {
+                status.textContent = "Seu navegador não permite capturar localização.";
+                return;
+            }
+
+            if (erroGeo === "2") {
+                status.textContent = "Localização indisponível no momento. Tente novamente.";
+                return;
+            }
+
+            if (erroGeo === "3") {
+                status.textContent = "Tempo esgotado ao buscar localização. Tente novamente em área com melhor sinal.";
+            }
+        }
+
+        function pedirLocalizacao() {
+            if (!navigator.geolocation) {
+                if (status) {
+                    status.textContent = "Seu navegador não permite capturar localização.";
+                }
+
+                return;
+            }
+
+            if (status) {
+                status.textContent = "Obtendo sua localização com alta precisão...";
+            }
+
+            if (btnUsarLocalizacao) {
+                btnUsarLocalizacao.disabled = true;
+                btnUsarLocalizacao.textContent = "Localizando...";
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (position) {
+                    const params = new URLSearchParams(window.location.search);
+
+                    params.set("lat", position.coords.latitude.toFixed(7));
+                    params.set("lon", position.coords.longitude.toFixed(7));
+                    params.set("accuracy", Math.round(position.coords.accuracy));
+                    params.set("localizacao", "ok");
+
+                    window.location.search = params.toString();
+                },
+                function (error) {
+                    const params = new URLSearchParams(window.location.search);
+
+                    params.set("localizacao", "negada");
+
+                    if (error && error.code) {
+                        params.set("erro_geo", error.code);
+                    }
+
+                    if (btnUsarLocalizacao) {
+                        btnUsarLocalizacao.disabled = false;
+                        btnUsarLocalizacao.textContent = "Usar minha localização";
+                    }
+
+                    if (status) {
+                        let mensagem = "Não foi possível acessar sua localização.";
+
+                        if (error.code === 1) {
+                            mensagem = "Permissão de localização negada. Ative a localização no navegador.";
+                        }
+
+                        if (error.code === 2) {
+                            mensagem = "Localização indisponível no momento. Tente novamente.";
+                        }
+
+                        if (error.code === 3) {
+                            mensagem = "Tempo esgotado ao buscar localização. Tente novamente em área com melhor sinal.";
+                        }
+
+                        status.textContent = mensagem;
+                    }
+
+                    window.history.replaceState(
+                        {},
+                        "",
+                        `${window.location.pathname}?${params.toString()}`
+                    );
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 20000,
+                    maximumAge: 0
+                }
+            );
+        }
+
+        atualizarMensagemLocalizacao();
+
+        if (btnUsarLocalizacao) {
+            btnUsarLocalizacao.addEventListener("click", pedirLocalizacao);
+        }
+
+        if (!mapaElemento || !dadosElemento || typeof L === "undefined") {
+            return;
+        }
+
+        let igrejas = [];
+
+        try {
+            igrejas = JSON.parse(dadosElemento.textContent || "[]");
+        } catch (error) {
+            console.error("Erro ao ler os dados das igrejas:", error);
+
+            if (status) {
+                status.textContent = "Não foi possível carregar os dados das igrejas no mapa.";
+            }
+
+            return;
+        }
+
+        const mapa = L.map("mapa-igrejas", {
+            scrollWheelZoom: false
+        });
+
+        mapa.setView(centroPadraoTeresina, 12);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap"
+        }).addTo(mapa);
+
+        setTimeout(function () {
+            mapa.invalidateSize();
+        }, 300);
+
+        mapa.on("click", function () {
+            mapa.scrollWheelZoom.enable();
+        });
+
+        mapa.on("mouseout", function () {
+            mapa.scrollWheelZoom.disable();
+        });
+
+        const grupoMarcadores = L.featureGroup().addTo(mapa);
+        const marcadoresPorId = {};
+        const cards = document.querySelectorAll(".church-map-card");
+
+        let igrejasDentroDoRaio = 0;
+        let circuloRaioUsuario = null;
+
+        if (temLocalizacaoUsuario) {
+            const pontoUsuario = [latitudeUsuario, longitudeUsuario];
+
+            const marcadorUsuario = L.circleMarker(pontoUsuario, {
+                radius: 9,
+                color: "#0C2036",
+                fillColor: "#D4A72C",
+                fillOpacity: 1,
+                weight: 3
+            }).addTo(mapa);
+
+            marcadorUsuario.bindPopup("<strong>Sua localização aproximada</strong>");
+
+            circuloRaioUsuario = L.circle(pontoUsuario, {
+                radius: RAIO_EXIBICAO_METROS,
+                color: "#D4A72C",
+                fillColor: "#D4A72C",
+                fillOpacity: 0.08,
+                weight: 2
+            }).addTo(mapa);
+        }
+
+        igrejas.forEach(function (igreja) {
+            const latitudeIgreja = normalizarNumero(igreja.latitude);
+            const longitudeIgreja = normalizarNumero(igreja.longitude);
+
+            if (!Number.isFinite(latitudeIgreja) || !Number.isFinite(longitudeIgreja)) {
+                return;
+            }
+
+            if (temLocalizacaoUsuario) {
+                const distanciaDaIgreja = mapa.distance(
+                    [latitudeUsuario, longitudeUsuario],
+                    [latitudeIgreja, longitudeIgreja]
+                );
+
+                if (distanciaDaIgreja > RAIO_EXIBICAO_METROS) {
+                    const cardForaDoRaio = document.querySelector(
+                        `.church-map-card[data-church-id="${igreja.id}"]`
+                    );
+
+                    if (cardForaDoRaio) {
+                        cardForaDoRaio.style.display = "none";
+                    }
+
+                    return;
+                }
+
+                igrejasDentroDoRaio += 1;
+            }
+
+            const marker = L.marker([latitudeIgreja, longitudeIgreja]);
+
+            let distanciaHtml = "";
+
+            if (igreja.distancia_km !== null && igreja.distancia_km !== undefined) {
+                distanciaHtml = `
+                    <div class="popup-text">
+                        <strong>${escaparHtml(igreja.distancia_km)} km de você</strong>
+                    </div>
+                `;
+            }
+
+            const mapsUrl = montarUrlMaps(igreja, latitudeIgreja, longitudeIgreja);
+
+            const popupHtml = `
+                <div class="popup-title">${escaparHtml(igreja.nome)}</div>
+                <div class="popup-text">${escaparHtml(igreja.tipo)}</div>
+                <div class="popup-text">
+                    ${escaparHtml(igreja.endereco)}
+                    ${igreja.bairro ? " - " + escaparHtml(igreja.bairro) : ""}
+                    ${igreja.cidade ? ", " + escaparHtml(igreja.cidade) : ""}
+                </div>
+                ${distanciaHtml}
+                <div class="popup-actions">
+                    <a href="${escaparHtml(igreja.url)}" class="popup-details">Ver detalhes</a>
+                    <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="popup-route">Como chegar</a>
+                </div>
+            `;
+
+            marker.bindPopup(popupHtml);
+            marker.addTo(grupoMarcadores);
+
+            marcadoresPorId[String(igreja.id)] = marker;
+        });
+
+        if (temLocalizacaoUsuario && circuloRaioUsuario) {
+            mapa.setView([latitudeUsuario, longitudeUsuario], 15);
+
+            if (igrejasDentroDoRaio === 0 && status) {
+                status.textContent = `Localização capturada, mas nenhuma igreja foi encontrada dentro do raio de ${RAIO_EXIBICAO_METROS / 1000} km.`;
+            }
+        } else if (grupoMarcadores.getLayers().length > 0) {
+            mapa.fitBounds(grupoMarcadores.getBounds(), {
+                padding: [30, 30],
+                maxZoom: 15
+            });
+        } else {
+            mapa.setView(centroPadraoTeresina, 12);
+        }
+
+        setTimeout(function () {
+            mapa.invalidateSize();
+        }, 600);
+
+        cards.forEach(function (card) {
+            card.addEventListener("click", function () {
+                const churchId = String(card.dataset.churchId);
+                const marker = marcadoresPorId[churchId];
+
+                if (!marker) {
+                    if (status && temLocalizacaoUsuario) {
+                        status.textContent = `Essa igreja está fora do raio de ${RAIO_EXIBICAO_METROS / 1000} km da sua localização.`;
+                    }
+
+                    return;
+                }
+
+                cards.forEach(function (item) {
+                    item.classList.remove("active");
+                });
+
+                card.classList.add("active");
+
+                mapa.setView(marker.getLatLng(), 16);
+                marker.openPopup();
+            });
+        });
+    });
+</script>
+{% endblock %}

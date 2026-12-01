@@ -1,0 +1,273 @@
+/* ==========================================================================
+   LITURGIA.CSS - SANTO DO DIA
+   Layout focado em legibilidade e hierarquia hagiográfica
+   ========================================================================== */
+
+:root {
+    --primary: #0C2036;
+    --secondary: #1E3A5F;
+    --accent: #D4A72C; /* Dourado */
+    --white: #FFFFFF;
+    --bg-light: #F4F1E8;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --serif: 'Playfair Display', serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* 1. ESTRUTURA GERAL */
+.liturgia-page {
+    background-color: var(--bg-light);
+    min-height: 100vh;
+    font-family: var(--sans);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 80px;
+}
+
+.lp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 2. HERO (CABEÇALHO) */
+.lp-hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    padding: 80px 0 60px;
+    color: var(--white);
+    text-align: center;
+    border-bottom: 4px solid var(--accent);
+}
+
+.lp-tagline {
+    display: block;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.lp-hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+/* 3. FORMULÁRIO DE DATA */
+.lp-date-form {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    border-radius: 12px;
+    display: inline-block;
+    max-width: 500px;
+    width: 100%;
+}
+
+.lp-date-form label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+.lp-date-form-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.lp-date-form input[type="date"] {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--white);
+    color: var(--primary);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.lp-date-form button {
+    background: var(--accent);
+    color: var(--primary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.lp-date-form button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.lp-date-reset {
+    color: var(--white);
+    text-decoration: underline;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: 5px;
+}
+
+/* 4. COLUNA DE LEITURA (ESTILO MEDIUM) */
+.lp-main-grid {
+    margin-top: -30px; /* Efeito de elevação sobre o hero */
+}
+
+.lp-content-column {
+    background-color: var(--white);
+    max-width: 800px; /* Largura ideal para leitura */
+    margin: 0 auto;
+    padding: 60px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* 5. CORREÇÃO CRÍTICA DE TIPOGRAFIA */
+.lp-reading-text {
+    font-size: 1.2rem;
+    color: #334155;
+    line-height: 1.8;
+}
+
+/* Força o texto biográfico a não ser itálico, mesmo com a classe herdada */
+.lp-reading-text--italic {
+    font-style: normal !important;
+}
+
+/* Estilização dinâmica para o conteúdo HTML do Django */
+.lp-reading-text p {
+    margin-bottom: 1.5rem;
+}
+
+.lp-reading-text h2 {
+    font-family: var(--serif);
+    color: var(--primary);
+    font-size: 1.8rem;
+    margin: 2.5rem 0 1rem;
+    line-height: 1.3;
+}
+
+.lp-reading-text strong {
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+.lp-reading-text ul {
+    margin-bottom: 1.5rem;
+    padding-left: 20px;
+}
+
+.lp-reading-text li {
+    margin-bottom: 0.5rem;
+}
+
+/* 6. TRATAMENTO DA IMAGEM */
+.santo-featured-figure {
+    margin: 0 0 40px 0;
+    text-align: center;
+}
+
+.santo-image {
+    max-width: 100%;
+    max-height: 500px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.santo-img-caption {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* 7. FONTE E RODAPÉ */
+.lp-source {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 0.9rem;
+}
+
+.lp-source a {
+    color: var(--support);
+    text-decoration: underline;
+}
+
+/* 8. ERRO E ESTADOS VAZIOS */
+.lp-error-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 100px 0;
+}
+
+.lp-error-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 500px;
+    box-shadow: var(--shadow);
+}
+
+.lp-error-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.lp-btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* 9. RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .lp-hero {
+        padding: 60px 0 40px;
+    }
+
+    .lp-hero-title {
+        font-size: 2.2rem;
+    }
+
+    .lp-content-column {
+        padding: 30px 20px;
+        border-radius: 0;
+        margin-top: 0;
+    }
+
+    .lp-reading-text {
+        font-size: 1.1rem;
+    }
+
+    .lp-date-form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lp-date-form input[type="date"],
+    .lp-date-form button {
+        width: 100%;
+    }
+}
