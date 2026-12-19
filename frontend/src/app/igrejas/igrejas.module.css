@@ -1,0 +1,5 @@
+.h1 { font-size:clamp(2rem,4.5vw,2.8rem); margin:8px 0 24px; }
+.filtros { display:flex; gap:14px; flex-wrap:wrap; align-items:end; margin-bottom:28px; }
+.filtros > div { flex:1 1 200px; }
+.total { color:var(--text-secondary); margin-bottom:18px; }
+.paginacao { display:flex; gap:18px; align-items:center; justify-content:center; margin-top:36px; }

@@ -1,0 +1,4 @@
+.form { display:flex; gap:12px; flex-wrap:wrap; align-items:end; margin:24px 0 10px; }
+.campo { flex:1 1 280px; }
+.privacidade { color:var(--text-secondary); font-size:.9rem; margin-bottom:20px; }
+.tituloProximas { margin:28px 0 18px; }

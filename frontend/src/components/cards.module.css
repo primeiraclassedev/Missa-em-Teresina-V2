@@ -1,0 +1,9 @@
+.card { display:flex; flex-direction:column; }
+.foto { width:100%; height:190px; object-fit:cover; }
+.semFoto { height:190px; display:grid; place-items:center; font-size:3rem; color:var(--accent); background:var(--secondary); }
+.body { padding:20px; display:flex; flex-direction:column; gap:6px; flex:1; }
+.body h3 { font-size:1.25rem; }
+.meta { color:var(--text-secondary); font-size:.95rem; }
+.distancia { font-weight:700; color:var(--accent-dark); }
+.horario { font-family:var(--serif); font-size:1.35rem; color:var(--primary); font-weight:700; }
+.link { margin-top:auto; font-weight:700; color:var(--secondary); }

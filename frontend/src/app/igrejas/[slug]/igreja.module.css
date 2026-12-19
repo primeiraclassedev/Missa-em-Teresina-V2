@@ -1,0 +1,16 @@
+.eyebrow { margin-top:20px; }
+.h1 { font-size:clamp(2rem,4.5vw,3rem); margin:8px 0 24px; }
+.foto { width:100%; height:auto; max-height:460px; object-fit:cover; border-radius:var(--radius); margin-bottom:36px; }
+.colunas { display:grid; gap:36px; grid-template-columns:1.6fr 1fr; align-items:start; }
+@media (max-width:860px){ .colunas{grid-template-columns:1fr;} }
+.h2 { font-size:1.7rem; margin-bottom:20px; }
+.dia { margin-bottom:24px; }
+.dia h3 { font-size:1.15rem; border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:10px; text-transform:capitalize; }
+.dia ul { list-style:none; display:grid; gap:8px; }
+.dia li { display:flex; gap:16px; align-items:baseline; }
+.horario { font-family:var(--serif); font-weight:700; font-size:1.2rem; color:var(--primary); min-width:130px; }
+.info { padding:24px; display:grid; gap:12px; }
+.info h2 { font-size:1.4rem; }
+.clero { list-style:none; display:grid; gap:6px; }
+.clero a { font-weight:600; color:var(--secondary); }
+.acoes { display:flex; flex-wrap:wrap; gap:10px; margin-top:8px; }
